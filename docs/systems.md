@@ -49,7 +49,9 @@ XP sources — **learning only** (interview-locked principle: idle/care NEVER gr
 
 ## 4. SRS-Lite scheduler
 
-Simplified SM-2 with **binary objective grading** — formats decide PASS/FAIL mechanically (MC: chosen right option; typed: normalized exact match). No self-grading for 14-year-olds, no Hard/Easy buttons to game. *Revisit trigger:* if pilot shows leech cards looping at interval 1, add a relearning-steps state — not more buttons.
+Simplified SM-2 with **binary objective grading** — formats decide PASS/FAIL mechanically (MC: chosen right option; tile-speller: tapped letters equal the answer). No self-grading for 14-year-olds, no Hard/Easy buttons to game. *Revisit trigger:* if pilot shows leech cards looping at interval 1, add a relearning-steps state — not more buttons.
+
+**v1 formats (ADR 003):** `mc-ek`, `mc-ke`, `tile-speller`, `cloze` (cloze = scope-watch). Free-typing (`typed`) is deferred to later/optional — its normalization spec is retained below for when it returns.
 
 ### Card SRS state
 `{ reps, interval (int days), ease (float, start 2.5, floor 1.3), due (KST date), lapses }`. NEW cards have no entry until first PASS.
@@ -69,7 +71,9 @@ Rounding is **round-half-up** (JS `Math.round`), intervals are integers ≥ 1, c
 
 Deck = up to **10 cards**: all due cards first (earliest `due`, then id, take ≤10; overflow simply stays due), then fill remaining slots with NEW cards in content order, max **5 new/day**. If nothing due and no new available → practice mode (random 10 from seen cards, seeded PRNG `mulberry32(hash(date))` for reproducibility). MC distractors: 3 same-`pos`-preferred wrong answers from the same content file, seeded by `hash(cardId + date)` — deterministic for tests.
 
-Typed-answer normalization: trim → lowercase → Unicode NFC → collapse inner whitespace → exact match. No fuzzy tolerance in v1 (revisit on pilot frustration).
+Tile-speller (ADR 003 — replaces typed in v1): the student taps letter tiles to spell `en`. Tiles = the answer's letters plus **extra distractor letters chosen by the same seeded rule as MC distractors** (`hash(cardId + date)`, deterministic for tests); start with the answer's letters + a fixed number of distractors, tune in pilot. PASS = tapped sequence equals `en` (case-insensitive exact match), else FAIL.
+
+*Deferred — typed-answer (later/optional, ADR 003):* trim → lowercase → Unicode NFC → collapse inner whitespace → exact match. No fuzzy tolerance. Retained for when the harder free-typing tier returns.
 
 ### The 10 test vectors (LAW — any implementation must pass all)
 

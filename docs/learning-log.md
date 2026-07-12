@@ -34,6 +34,7 @@ Suggested rhythm: at most 1–2 new concepts per session (they arrive naturally 
 
 | Date | Concept | Notes | Review By |
 |------|---------|-------|-----------|
-| 2026-07-05 | ADRs & revisit triggers | A decision record isn't the choice — it's the choice + honest tradeoffs + the conditions that reopen it. Wrote 001/002 this way. | 2026-07-12 |
-| 2026-07-05 | Spec-first with test vectors | systems.md fixes 10 input→output pairs BEFORE code exists; any future implementation must reproduce them. This is how correctness survives changing developers/models. | 2026-07-12 |
-| 2026-07-05 | git add/commit + staging area | Two-step save: `add` chooses what goes in the snapshot (staging), `commit` makes it permanent history. `&&` chains commands like C's short-circuit AND. | 2026-07-12 |
+| 2026-07-05 | ADRs & revisit triggers | A decision record isn't the choice — it's the choice + honest tradeoffs + the conditions that reopen it. Wrote 001/002 this way. Reviewed 2026-07-13: caught choice+tradeoffs, missed naming revisit triggers as the second part. | 2026-07-20 |
+| 2026-07-05 | Spec-first with test vectors | systems.md fixes 10 input→output pairs BEFORE code exists; any future implementation must reproduce them. This is how correctness survives changing developers/models. Reviewed 2026-07-13: re-explained from scratch (bench-test-rig analogy). | 2026-07-20 |
+| 2026-07-05 | git add/commit + staging area | Two-step save: `add` chooses what goes in the snapshot (staging), `commit` makes it permanent history. `&&` chains commands like C's short-circuit AND. Reviewed 2026-07-13: solid on add/commit split, corrected `&&` from "both must be runnable" to sequential short-circuit. | 2026-07-20 |
+| 2026-07-12 | Format plug-ins & the removability test | A card format is a self-contained plug-in in `features/formats/` implementing `CardFormat` (canHandle + mount→PASS/FAIL); the scheduler never knows how a card was rendered. "Removable" is provable: comment out its registry line and `build + test` must still pass. This is the modularity pillar made concrete — and why swapping typed→tile-speller touches no core. | 2026-07-19 |

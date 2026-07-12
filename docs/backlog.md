@@ -44,7 +44,8 @@ BASELINE NOTE (revised 2026-07-05): Hansol's C/MATLAB has regressed further than
 - **E1 [AI]** `ui/router.ts` + screen shells + boot sequence per architecture §4. *Done when: home/review/settings navigate; offline tick runs on boot (logged).* after: B6
 - **E2 [ME]** Format plug-in `mc-ek` (EN→KR multiple choice) incl. distractor picker. *Done when: plays a full fake deck by hand; format passes removability test.* after: C4, D2, E1
 - **E3 [AI]** `mc-ke` mirror format. *Done when: same gates as E2.* after: E2
-- **E4 [ME]** `typed` format with normalization (trim/lower/NFC/whitespace). *Done when: normalization unit tests pass incl. Korean IME edge inputs.* after: E2
+- **E4 [ME]** `tile-speller` format plug-in — Korean prompt; tap letter tiles (answer letters + seeded distractors) to spell `en`; PASS on exact ordered match. Replaces `typed` per ADR 003. *Done when: plays a full fake deck by hand; distractors are seeded/deterministic; passes removability test.* after: E2
+  - **Deferred (later/optional, ADR 003):** `typed` free-entry format with normalization (trim/lower/NFC/whitespace, Korean IME edges). Not built in v1.
 - **E5 [AI]** Session flow: progress bar, PASS/FAIL feedback, end summary (XP earned, food +2). *Done when: full session start→summary works on phone browser.* after: E2
 - **E6 [ME]** `cloze` format plug-in. *Done when: removability test passes — delete it, app still builds.* after: E4, D6 (SCOPE-WATCH pair with D6)
 

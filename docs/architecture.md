@@ -24,7 +24,7 @@ src/
 │   └── screens/              # home, review, wardrobe, settings (one folder each).
 ├── features/                 # PLUG-INS — removable. Import core/ + declared game/ APIs only.
 │   ├── registry.ts           # THE single list of active features.
-│   ├── formats/              # Card format plug-ins: mc-ek, mc-ke, typed, cloze.
+│   ├── formats/              # Card format plug-ins: mc-ek, mc-ke, tile-speller, cloze (typed deferred, ADR 003).
 │   └── wardrobe/             # Accessory equip UI (v1's removability exemplar).
 └── content/                  # Static JSON card data (shipped, never mutated at runtime).
 ```
@@ -49,7 +49,7 @@ Violating an import rule is a build-review failure per the handoff rubric — th
 
 ```ts
 interface CardFormat {
-  id: string;                          // "mc-ek" | "mc-ke" | "typed" | "cloze"
+  id: string;                          // "mc-ek" | "mc-ke" | "tile-speller" | "cloze" (v1); "typed" reserved, deferred — ADR 003
   canHandle(card: Card): boolean;
   mount(el: HTMLElement, card: Card, seed: number,
         onAnswer: (result: "PASS" | "FAIL") => void): () => void; // returns unmount
@@ -112,7 +112,7 @@ Rules: all timestamps ms epoch UTC; all "days" are **KST calendar dates** as `YY
   "cards": [{
     "id": "m2-u3-001",                   // stable forever; NEVER reuse or renumber
     "en": "borrow", "kr": "빌리다", "pos": "v",
-    "formats": ["mc-ek", "mc-ke", "typed"],
+    "formats": ["mc-ek", "mc-ke", "tile-speller"],
     "cloze": { "text": "Can I ___ your pencil?", "answer": "borrow",
                 "kr": "내가 네 연필을 빌려도 될까?" }   // optional
   }]
