@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>단어펫 — 테스트</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; margin: 20px; background: #fafaf5; color: #333; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 15px; margin: 18px 0 6px; color: #666; }
+    .ok { color: #2a7a2a; }
+    .fail { color: #c22; font-weight: 600; }
+    code { background: #eee; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div id="root">Loading…</div>
+  <script type="module">
+    import { report } from "./tests/harness.js";
+    import "./tests/tests.js";
+    document.getElementById("root").textContent = "";
+    report(document.getElementById("root"));
+  </script>
+</body>
+</html>

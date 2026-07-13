@@ -6,8 +6,13 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Claude Code machine-local permissions
+.claude/settings.local.json
+
 # Build/deps (adjust once src/ has a real stack)
 node_modules/
 dist/
 build/
 *.log
+
+"Setting up a Claude cowork project for English edutainment game development - Claude.pdf"

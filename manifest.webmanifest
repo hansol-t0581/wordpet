@@ -1,0 +1,17 @@
+{
+  "name": "단어펫 — 영어 단어 펫 키우기",
+  "short_name": "단어펫",
+  "description": "영어 단어를 공부하면 자라는 나만의 펫",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7ee",
+  "theme_color": "#aee3f5",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
