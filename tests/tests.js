@@ -4,12 +4,14 @@
 import { suite, test, expectEq, expectClose } from "./harness.js";
 import { answerCard } from "../js/game/srs.js";
 import { defaultSave } from "../js/game/state.js";
-import { offlineTick, feed, mood, levelFromXp, xpForLevel, stageForLevel, addXp } from "../js/game/pet.js";
-import { reconcile, markStudied } from "../js/game/rewards.js";
+import { mood, levelFromXp, xpForLevel, stageForLevel, addXp } from "../js/game/pet.js";
+import { reconcile, markStudied, MILESTONES } from "../js/game/rewards.js";
 import { buildDeck, mcOptions, tileLetters, tileMatch } from "../js/game/deck.js";
 import { accrueIdleCoins, rollGacha, sessionCoins, GACHA_COST, DUPLICATE_REFUND, IDLE_COINS_BANK_CAP } from "../js/game/economy.js";
 import { GACHA_POOL, ITEMS } from "../js/game/items.js";
+import { importSave } from "../js/core/save.js";
 import { addDays, diffDays, isoWeekId } from "../js/core/kst.js";
+import { t, setLang, getLang } from "../js/core/i18n.js";
 
 const H = 3600000;
 const TODAY = "2026-07-13";
@@ -45,87 +47,35 @@ checkAfter("9. (3,7,1.30,4)+FAIL → floor holds, lapses 5", answerCard(entry(3,
 checkAfter("10. (9,150,2.50,0)+PASS → 180 cap", answerCard(entry(9, 150, 2.5, 0), true, TODAY), 10, 180, 2.5, 0, 180);
 test("NEW + FAIL creates no entry", () => expectEq(answerCard(undefined, false, TODAY), null));
 
-// ---------- Pet: worked offline examples ----------
-suite("Pet offline tick (systems.md §2 worked examples)");
+// ---------- Pet: mood (feeding removed 2026-07-14) ----------
+suite("Pet mood — study-driven only");
 
-function freshSave(food = 0) {
+test("happy on a study day, okay otherwise", () => {
   const s = defaultSave(T0);
-  s.pet.food = food;
-  return s;
-}
-
-test("school day 21 h: fullness 56.25, +2 food, okay", () => {
-  const s = freshSave();
-  offlineTick(s, T0 + 21 * H);
-  expectClose(s.pet.fullness, 56.25, "fullness", 1e-6);
-  expectEq(s.pet.food, 2, "food");
-  expectEq(s.pet.dormant, false, "dormant");
-  expectEq(mood(s, "2026-07-11"), "okay", "mood");
+  expectEq(mood(s, TODAY), "okay", "no study yet");
+  s.srs.lastSessionDate = TODAY;
+  expectEq(mood(s, TODAY), "happy", "studied today");
+  expectEq(mood(s, addDays(TODAY, 1)), "okay", "next day");
 });
 
-test("weekend 70 h: wilted NOT dormant, food capped +3, zero at 48 h", () => {
-  const s = freshSave();
-  offlineTick(s, T0 + 70 * H);
-  expectEq(s.pet.fullness, 0, "fullness");
-  expectEq(s.pet.food, 3, "food");
-  expectEq(s.pet.dormant, false, "dormant");
-  expectEq(s.pet.fullnessZeroAt, T0 + 48 * H, "fullnessZeroAt");
-  expectEq(mood(s, TODAY), "wilted", "mood");
-});
-
-test("vacation 14 d: dormant; one feed wakes with zero loss", () => {
-  const s = freshSave();
-  s.pet.xp = 500;
-  s.pet.level = levelFromXp(500);
-  const lvl = s.pet.level;
-  offlineTick(s, T0 + 14 * 24 * H);
-  expectEq(s.pet.dormant, true, "dormant");
-  expectEq(s.pet.food, 3, "food");
-  expectEq(mood(s, "2026-07-24"), "sleeping", "mood");
-  const r = feed(s);
-  expectEq(r.woke, true, "woke");
-  expectEq(s.pet.dormant, false, "dormant after feed");
-  expectEq(s.pet.fullness, 25, "fullness after feed");
-  expectEq(s.pet.level, lvl, "level never reduced");
-});
-
-test("dormancy needs 24 h continuously at zero across ticks", () => {
-  const s = freshSave();
-  offlineTick(s, T0 + 48 * H);
-  expectEq(s.pet.dormant, false, "at zero");
-  offlineTick(s, T0 + 71 * H);
-  expectEq(s.pet.dormant, false, "23 h at zero");
-  offlineTick(s, T0 + 72 * H + 1);
-  expectEq(s.pet.dormant, true, "24 h at zero");
-});
-
-test("idle food anchor keeps the fractional remainder", () => {
-  const s = freshSave();
-  offlineTick(s, T0 + 12 * H);
-  expectEq(s.pet.food, 1, "after 12 h");
-  offlineTick(s, T0 + 16 * H);
-  expectEq(s.pet.food, 2, "after 16 h");
-});
-
-test("elapsed clamped to 14 days for resource math", () => {
-  const s = freshSave();
-  offlineTick(s, T0 + 60 * 24 * H);
-  expectEq(s.pet.food, 3, "food");
-  expectEq(s.pet.dormant, true, "dormant");
-});
-
-test("feeding clamps at 100 and clears the zero timer", () => {
-  const s = freshSave(6);
-  offlineTick(s, T0 + 49 * H);
-  expectEq(s.pet.fullness, 0, "at zero");
-  feed(s);
-  expectEq(s.pet.fullness, 25, "after feed");
-  expectEq(s.pet.fullnessZeroAt, null, "zero timer cleared");
-  feed(s); feed(s); feed(s);
-  expectEq(s.pet.fullness, 100, "full");
-  feed(s);
-  expectEq(s.pet.fullness, 100, "clamped");
-  expectEq(s.pet.food, 1, "food spent");
+test("v1 save with feeding fields migrates clean to v2", () => {
+  const old = defaultSave(T0);
+  old.schemaVersion = 1;
+  old.pet.fullness = 42;
+  old.pet.fullnessZeroAt = null;
+  old.pet.dormant = true;
+  old.pet.food = 5;
+  old.pet.lastIdleFoodAt = T0;
+  old.pet.xp = 500;
+  delete old.player.settings.lang;
+  const code = "VP1." + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(old))));
+  const loaded = importSave(code, T0);
+  expectEq(loaded.schemaVersion, 2, "schema bumped");
+  expectEq(loaded.pet.fullness, undefined, "fullness gone");
+  expectEq(loaded.pet.dormant, undefined, "dormant gone");
+  expectEq(loaded.pet.food, undefined, "food gone");
+  expectEq(loaded.pet.xp, 500, "xp kept");
+  expectEq(loaded.player.settings.lang, "ko", "lang healed to default");
 });
 
 suite("Growth (systems.md §3)");
@@ -325,4 +275,35 @@ test("ISO week ids (Mon–Sun)", () => {
   expectEq(isoWeekId("2026-07-13"), "2026-W29", "Monday");
   expectEq(isoWeekId("2026-07-12"), "2026-W28", "Sunday before");
   expectEq(isoWeekId("2026-01-01"), "2026-W01", "New Year");
+});
+
+// ---------- i18n ----------
+suite("i18n (KO default, EN option)");
+
+test("t() translates per language and fills placeholders", () => {
+  setLang("ko");
+  expectEq(getLang(), "ko", "default");
+  expectEq(t("nav.home"), "홈", "ko nav");
+  expectEq(t("gacha.roll", { n: 100 }), "캡슐 뽑기 (100 🪙)", "ko template");
+  setLang("en");
+  expectEq(t("nav.home"), "Home", "en nav");
+  expectEq(t("gacha.roll", { n: 100 }), "Open a capsule (100 🪙)", "en template");
+  expectEq(t("no.such.key"), "no.such.key", "unknown key falls through");
+  setLang("nope");
+  expectEq(getLang(), "ko", "invalid lang falls back to ko");
+});
+
+test("every item, milestone, stage and rarity has both translations", () => {
+  const checks = [];
+  for (const id of Object.keys(ITEMS)) checks.push(`item.${id}`);
+  for (const m of MILESTONES) checks.push(`ms.${m.id}`);
+  for (const st of ["egg", "baby", "teen", "adult"]) checks.push(`stage.${st}`);
+  for (const r of ["common", "rare", "epic"]) checks.push(`rarity.${r}`);
+  for (const key of checks) {
+    setLang("ko");
+    expectEq(t(key) !== key, true, `ko ${key}`);
+    setLang("en");
+    expectEq(t(key) !== key, true, `en ${key}`);
+  }
+  setLang("ko");
 });

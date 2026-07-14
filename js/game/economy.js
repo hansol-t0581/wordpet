@@ -2,10 +2,10 @@
 // sessions; they buy cosmetic capsules only. XP remains learning-only — this
 // module never touches XP or the SRS schedule.
 
-import { OFFLINE_CLAMP_MS } from "./pet.js";
 import { GACHA_POOL, GACHA_ODDS } from "./items.js";
 
 const HOUR = 3600000;
+export const OFFLINE_CLAMP_MS = 14 * 24 * HOUR;
 export const IDLE_COINS_PER_HOUR = 2;
 export const IDLE_COINS_BANK_CAP = 100; // ≈ 2 days' worth per return
 export const SESSION_COIN_BONUS = 10;

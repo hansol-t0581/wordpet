@@ -1,73 +1,6 @@
-// Pet math (systems.md §2–3). Numbers here are LAW.
-
-const HOUR = 3600000;
-export const DECAY_PER_MS = 100 / (48 * HOUR); // 100 → 0 in exactly 48 h
-export const OFFLINE_CLAMP_MS = 14 * 24 * HOUR;
-export const FOOD_MAX = 6;
-export const FEED_AMOUNT = 25;
-export const IDLE_FOOD_PERIOD_MS = 8 * HOUR;
-export const IDLE_FOOD_BANK_CAP = 3;
-export const DORMANCY_MS = 24 * HOUR;
-
-/**
- * Apply elapsed time: fullness decay, dormancy check, idle food accrual.
- * Runs at boot and periodically while open. Mutates s. Returns food gained.
- */
-export function offlineTick(s, nowMs) {
-  const last = s.player.lastSeenAt;
-  if (nowMs <= last) {
-    s.player.lastSeenAt = nowMs; // clock went backwards — re-anchor, no accrual
-    if (s.pet.lastIdleFoodAt > nowMs) s.pet.lastIdleFoodAt = nowMs;
-    return 0;
-  }
-  const elapsed = Math.min(nowMs - last, OFFLINE_CLAMP_MS);
-
-  // Fullness decay (continuous, incl. offline)
-  if (s.pet.fullness > 0) {
-    const timeToZero = s.pet.fullness / DECAY_PER_MS;
-    if (elapsed >= timeToZero) {
-      s.pet.fullness = 0;
-      // real moment it hit zero (unclamped anchor — dormancy needs wall time)
-      s.pet.fullnessZeroAt = last + timeToZero;
-    } else {
-      s.pet.fullness -= elapsed * DECAY_PER_MS;
-    }
-  }
-
-  // Dormancy: fullness at 0 for 24 h continuous
-  if (!s.pet.dormant && s.pet.fullnessZeroAt !== null && nowMs - s.pet.fullnessZeroAt >= DORMANCY_MS) {
-    s.pet.dormant = true;
-  }
-
-  // Idle food: +1 per full 8 h, max +3 banked per return.
-  // The anchor advances past ALL elapsed whole periods (the cap is per return,
-  // not a queue), keeping the fractional remainder.
-  if (s.pet.lastIdleFoodAt > nowMs) s.pet.lastIdleFoodAt = nowMs;
-  const idleElapsed = Math.min(nowMs - s.pet.lastIdleFoodAt, OFFLINE_CLAMP_MS);
-  const periods = Math.floor(idleElapsed / IDLE_FOOD_PERIOD_MS);
-  let gained = 0;
-  if (periods > 0) {
-    const grant = Math.min(periods, IDLE_FOOD_BANK_CAP);
-    const before = s.pet.food;
-    s.pet.food = Math.min(FOOD_MAX, s.pet.food + grant);
-    gained = s.pet.food - before;
-    s.pet.lastIdleFoodAt = nowMs - (idleElapsed - periods * IDLE_FOOD_PERIOD_MS);
-  }
-
-  s.player.lastSeenAt = nowMs;
-  return gained;
-}
-
-/** Feed one food item. Waking a dormant pet costs nothing extra. */
-export function feed(s) {
-  if (s.pet.food <= 0) return { fed: false, woke: false };
-  s.pet.food -= 1;
-  s.pet.fullness = Math.min(100, s.pet.fullness + FEED_AMOUNT);
-  s.pet.fullnessZeroAt = null;
-  const woke = s.pet.dormant;
-  s.pet.dormant = false;
-  return { fed: true, woke };
-}
+// Pet math (systems.md §3). Numbers here are LAW.
+// Feeding/fullness/dormancy removed 2026-07-14: the pet grows (and is happy)
+// from daily practice alone — no upkeep, no decay, nothing to lose.
 
 // --- Growth (systems.md §3) ---
 
@@ -112,11 +45,7 @@ export function addXp(s, amount) {
   };
 }
 
-/** Derived mood (drives the sprite). */
+/** Derived mood (drives the sprite): happy on study days, okay otherwise. */
 export function mood(s, today) {
-  if (s.pet.dormant) return "sleeping";
-  if (s.pet.fullness === 0) return "wilted";
-  if (s.pet.fullness < 25) return "sleepy";
-  if (s.pet.fullness >= 60 && s.srs.lastSessionDate === today) return "happy";
-  return "okay";
+  return s.srs.lastSessionDate === today ? "happy" : "okay";
 }

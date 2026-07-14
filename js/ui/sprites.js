@@ -183,13 +183,9 @@ export function drawFace(ctx, stage, x, y, mood, blink) {
     ctx.fillRect(x + cx * s, y + cy * s, w * s, h * s);
   };
 
-  const closed = blink || mood === "sleeping";
   for (const [ex, ey] of [[f.eyeL[0], f.eyeL[1]], [f.eyeR[0], f.eyeR[1]]]) {
-    if (closed) {
+    if (blink) {
       px(ex - 0.5, ey + 0.5, 2, 0.5, PALETTE.K); // closed lid line
-    } else if (mood === "sleepy" || mood === "wilted") {
-      px(ex - 0.5, ey, 2, 0.5, PALETTE.K); // droopy lid
-      px(ex - 0.5, ey + 0.5, 2, 1, PALETTE.K);
     } else if (mood === "happy") {
       // ^ ^ arc eyes
       px(ex - 0.5, ey + 0.5, 0.5, 0.5, PALETTE.K);
@@ -205,31 +201,12 @@ export function drawFace(ctx, stage, x, y, mood, blink) {
   if (mood === "happy") {
     px(mx - 1, my, 2.5, 0.5, PALETTE.K);
     px(mx - 0.5, my + 0.5, 1.5, 0.75, "#d96a6a");
-  } else if (mood === "wilted") {
-    px(mx - 1, my + 0.5, 2.5, 0.5, PALETTE.K); // flat sad
-    px(mx - 1.25, my + 1, 0.5, 0.5, PALETTE.K);
-    px(mx + 1.25, my + 1, 0.5, 0.5, PALETTE.K);
-  } else if (mood === "sleeping") {
-    px(mx - 0.5, my + 0.5, 1, 0.5, PALETTE.K); // tiny o
   } else {
     px(mx - 0.5, my, 1.5, 0.5, PALETTE.K);
   }
 
-  if (mood === "happy" || mood === "okay") {
-    px(f.cheekL[0] - 0.5, f.cheekL[1], 1.5, 1, "rgba(247,168,184,0.75)");
-    px(f.cheekR[0] - 0.5, f.cheekR[1], 1.5, 1, "rgba(247,168,184,0.75)");
-  }
-}
-
-/** Leaf blanket drawn over a sleeping/dormant pet's lower body. */
-export function drawLeafBlanket(ctx, x, y, widthPx, scale) {
-  const cols = Math.ceil(widthPx / scale);
-  for (let col = -1; col <= cols; col++) {
-    ctx.fillStyle = col % 2 ? PALETTE.L : PALETTE.l;
-    ctx.fillRect(x + col * scale, y, scale, scale * 2);
-    ctx.fillStyle = PALETTE.L;
-    ctx.fillRect(x + col * scale + scale * 0.25, y + scale * 2, scale * 0.5, scale * 0.5);
-  }
+  px(f.cheekL[0] - 0.5, f.cheekL[1], 1.5, 1, "rgba(247,168,184,0.75)");
+  px(f.cheekR[0] - 0.5, f.cheekR[1], 1.5, 1, "rgba(247,168,184,0.75)");
 }
 
 /** Width/height of a stage's body in canvas units. */

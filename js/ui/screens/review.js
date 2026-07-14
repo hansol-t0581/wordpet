@@ -4,13 +4,12 @@
 import { getState } from "../../core/store.js";
 import { now } from "../../core/clock.js";
 import { kstDate } from "../../core/kst.js";
+import { t } from "../../core/i18n.js";
 import { getCard, ALL_CARDS } from "../../game/content.js";
 import { mcOptions, tileLetters, tileMatch } from "../../game/deck.js";
 import { startSession, pickFormat, answer, isComplete, completeSession } from "../../game/session.js";
 import { sfx } from "../audio.js";
 import { floatText, evolutionOverlay, unlockBanner } from "../fx.js";
-
-const POS_LABEL = { n: "명사", v: "동사", adj: "형용사", adv: "부사" };
 
 export function renderReview(root, ctx) {
   const today = kstDate(now());
@@ -21,8 +20,8 @@ export function renderReview(root, ctx) {
       <div class="screen review-screen">
         <div class="empty-state card">
           <div class="empty-emoji">🎉</div>
-          <p>오늘은 더 공부할 카드가 없어요.<br>내일 다시 만나요!</p>
-          <button class="btn btn-primary" id="back-btn">홈으로</button>
+          <p>${t("review.empty")}</p>
+          <button class="btn btn-primary" id="back-btn">${t("review.home")}</button>
         </div>
       </div>`;
     root.querySelector("#back-btn").addEventListener("click", () => ctx.go("home"));
@@ -36,11 +35,11 @@ export function renderReview(root, ctx) {
   root.innerHTML = `
     <div class="screen review-screen">
       <header class="review-top">
-        <button class="icon-btn" id="quit-btn" aria-label="그만하기">✕</button>
+        <button class="icon-btn" id="quit-btn" aria-label="${t("review.quit")}">✕</button>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         <span class="progress-text" id="progress-text"></span>
       </header>
-      ${session.practice ? `<div class="practice-banner">✨ 연습 모드 — 오늘 복습은 끝났어요! (보너스 경험치는 하루 10장까지)</div>` : ""}
+      ${session.practice ? `<div class="practice-banner">${t("review.practiceBanner")}</div>` : ""}
       <div class="question-area" id="question-area"></div>
     </div>
   `;
@@ -60,10 +59,10 @@ export function renderReview(root, ctx) {
     modal.className = "modal-backdrop";
     modal.innerHTML = `
       <div class="modal card">
-        <p>세션을 그만할까요?<br><small>지금까지 얻은 경험치는 저장돼요.</small></p>
+        <p>${t("review.quitTitle")}<br><small>${t("review.quitSub")}</small></p>
         <div class="modal-actions">
-          <button class="btn btn-secondary" id="m-stay">계속하기</button>
-          <button class="btn btn-danger" id="m-quit">그만하기</button>
+          <button class="btn btn-secondary" id="m-stay">${t("review.stay")}</button>
+          <button class="btn btn-danger" id="m-quit">${t("review.quit")}</button>
         </div>
       </div>`;
     root.appendChild(modal);
@@ -101,12 +100,12 @@ export function renderReview(root, ctx) {
   function renderIntro(card) {
     area.innerHTML = `
       <div class="card intro-card">
-        <div class="intro-tag">✨ 새 단어</div>
+        <div class="intro-tag">${t("review.newWord")}</div>
         <div class="intro-en">${card.en}</div>
-        <div class="intro-pos">${POS_LABEL[card.pos] || card.pos}</div>
+        <div class="intro-pos">${t(`pos.${card.pos}`)}</div>
         <div class="intro-kr">${card.kr}</div>
         ${card.cloze ? `<div class="intro-example">“${card.cloze.text.replace("___", `<b>${card.cloze.answer}</b>`)}”<br><small>${card.cloze.kr}</small></div>` : ""}
-        <button class="btn btn-primary btn-big" id="intro-ok">외웠어요!</button>
+        <button class="btn btn-primary btn-big" id="intro-ok">${t("review.gotIt")}</button>
       </div>`;
     area.querySelector("#intro-ok").addEventListener("click", () => {
       sfx.tap();
@@ -133,7 +132,7 @@ export function renderReview(root, ctx) {
     if (!pass && revealHtml) {
       const reveal = document.createElement("div");
       reveal.className = "reveal-box";
-      reveal.innerHTML = revealHtml + (session.practice ? "" : `<div class="requeue-note">이 카드는 잠시 후 다시 나와요</div>`);
+      reveal.innerHTML = revealHtml + (session.practice ? "" : `<div class="requeue-note">${t("review.requeue")}</div>`);
       area.appendChild(reveal);
     }
 
@@ -176,9 +175,9 @@ export function renderReview(root, ctx) {
 
     area.innerHTML = `
       <div class="q-prompt-block">
-        <div class="q-instruction">${toKorean ? "알맞은 뜻을 고르세요" : "알맞은 영어 단어를 고르세요"}</div>
+        <div class="q-instruction">${toKorean ? t("review.chooseMeaning") : t("review.chooseWord")}</div>
         <div class="q-word ${toKorean ? "" : "q-word-kr"}">${prompt}</div>
-        <div class="q-pos">${POS_LABEL[card.pos] || ""}</div>
+        <div class="q-pos">${t(`pos.${card.pos}`)}</div>
       </div>
       <div class="options" id="options"></div>`;
 
@@ -209,15 +208,15 @@ export function renderReview(root, ctx) {
 
     area.innerHTML = `
       <div class="q-prompt-block">
-        <div class="q-instruction">글자를 눌러 영어 단어를 완성하세요</div>
+        <div class="q-instruction">${t("review.spellWord")}</div>
         <div class="q-word q-word-kr">${card.kr}</div>
-        <div class="q-pos">${POS_LABEL[card.pos] || ""}</div>
+        <div class="q-pos">${t(`pos.${card.pos}`)}</div>
       </div>
       <div class="tile-slots" id="tile-slots"></div>
       <div class="tile-bank" id="tile-bank"></div>
       <div class="tile-actions">
-        <button class="btn btn-secondary" id="tile-back">⌫ 지우기</button>
-        <button class="btn btn-primary" id="tile-submit" disabled>확인</button>
+        <button class="btn btn-secondary" id="tile-back">${t("review.erase")}</button>
+        <button class="btn btn-primary" id="tile-submit" disabled>${t("review.check")}</button>
       </div>`;
 
     const slotsEl = area.querySelector("#tile-slots");
@@ -269,7 +268,7 @@ export function renderReview(root, ctx) {
       const tapped = placed.map((i) => letters[i]).join("");
       const pass = tileMatch(tapped, card.en);
       slotsEl.classList.add(pass ? "slots-correct" : "slots-wrong");
-      handleAnswer(card, pass, pass ? null : `정답: <b>${card.en}</b> = ${card.kr}`);
+      handleAnswer(card, pass, pass ? null : `${t("review.answerIs")}<b>${card.en}</b> = ${card.kr}`);
     });
   }
 
@@ -280,7 +279,7 @@ export function renderReview(root, ctx) {
 
     area.innerHTML = `
       <div class="q-prompt-block">
-        <div class="q-instruction">빈칸에 알맞은 단어를 고르세요</div>
+        <div class="q-instruction">${t("review.fillBlank")}</div>
         <div class="cloze-sentence">${sentence}</div>
         <div class="cloze-kr">${cz.kr}</div>
       </div>
@@ -320,15 +319,14 @@ export function renderReview(root, ctx) {
     area.innerHTML = `
       <div class="card summary-card">
         <div class="summary-emoji">${summary.practice ? "✨" : "🎉"}</div>
-        <h2>${summary.practice ? "연습 완료!" : "오늘의 학습 완료!"}</h2>
+        <h2>${summary.practice ? t("review.practiceDone") : t("review.doneTitle")}</h2>
         <div class="summary-grid">
-          <div class="summary-item"><span class="summary-num">+${summary.xp}</span><span class="summary-label">경험치</span></div>
-          <div class="summary-item"><span class="summary-num">+${summary.coins}</span><span class="summary-label">🪙 코인</span></div>
-          <div class="summary-item"><span class="summary-num">+${summary.food}</span><span class="summary-label">🍖 먹이</span></div>
-          <div class="summary-item"><span class="summary-num">${summary.streakNow}일</span><span class="summary-label">🔥 연속 학습</span></div>
+          <div class="summary-item"><span class="summary-num">+${summary.xp}</span><span class="summary-label">${t("review.xpLabel")}</span></div>
+          <div class="summary-item"><span class="summary-num">+${summary.coins}</span><span class="summary-label">${t("review.coinLabel")}</span></div>
+          <div class="summary-item"><span class="summary-num">${t("review.streakValue", { n: summary.streakNow })}</span><span class="summary-label">${t("review.streakLabel")}</span></div>
         </div>
-        <div class="summary-sub">${summary.practice ? `${session.correct}/${session.total} 정답` : `${session.firstTryPasses}/${session.total} 한 번에 정답`} · ${s.pet.name}(이)가 기뻐해요!</div>
-        <button class="btn btn-primary btn-big" id="done-btn">홈으로</button>
+        <div class="summary-sub">${summary.practice ? t("review.subCorrect", { c: session.correct, t: session.total }) : t("review.subFirstTry", { c: session.firstTryPasses, t: session.total })} · ${t("review.petHappy", { name: s.pet.name })}</div>
+        <button class="btn btn-primary btn-big" id="done-btn">${t("review.home")}</button>
       </div>`;
     area.querySelector("#done-btn").addEventListener("click", () => ctx.go("home"));
   }

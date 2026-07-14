@@ -68,16 +68,17 @@ export function markStudied(s, today) {
 }
 
 // --- Milestones (deterministic, table visible in-app; cosmetic only) ---
+// Condition text lives in core/i18n.js under `ms.<id>`.
 
 export const MILESTONES = [
-  { id: "nametag", condition: "알에서 부화하기", reached: (s) => s.pet.level >= 1 },
-  { id: "scarf", condition: "7일 연속 학습", reached: (s) => s.rewards.streak.best >= 7 },
-  { id: "hat", condition: "30일 연속 학습", reached: (s) => s.rewards.streak.best >= 30 },
-  { id: "glasses", condition: "정답 100개 달성", reached: (s) => s.rewards.totals.correctAllTime >= 100 },
-  { id: "crown", condition: "정답 500개 달성", reached: (s) => s.rewards.totals.correctAllTime >= 500 },
-  { id: "backpack", condition: "청소년기 도달 (Lv.5)", reached: (s) => s.pet.level >= 5 },
-  { id: "goldmedal", condition: "어른 도달 (Lv.10)", reached: (s) => s.pet.level >= 10 },
-  { id: "pencil", condition: "첫 문장 빈칸 세션 완료", reached: (s) => s.rewards.clozeSessionDone },
+  { id: "nametag", reached: (s) => s.pet.level >= 1 },
+  { id: "scarf", reached: (s) => s.rewards.streak.best >= 7 },
+  { id: "hat", reached: (s) => s.rewards.streak.best >= 30 },
+  { id: "glasses", reached: (s) => s.rewards.totals.correctAllTime >= 100 },
+  { id: "crown", reached: (s) => s.rewards.totals.correctAllTime >= 500 },
+  { id: "backpack", reached: (s) => s.pet.level >= 5 },
+  { id: "goldmedal", reached: (s) => s.pet.level >= 10 },
+  { id: "pencil", reached: (s) => s.rewards.clozeSessionDone },
 ];
 
 /** Evaluate all milestones; returns ids newly unlocked (and records them). */

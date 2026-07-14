@@ -2,6 +2,7 @@
 // overlays. All appended to #fx-layer so screens never manage them.
 
 import { ITEMS } from "../game/items.js";
+import { t } from "../core/i18n.js";
 
 function layer() {
   return document.getElementById("fx-layer");
@@ -40,9 +41,9 @@ export function unlockBanner(itemId) {
   el.className = "unlock-banner";
   el.innerHTML = `
     <div class="unlock-card">
-      <div class="unlock-title">🎁 새 아이템!</div>
-      <div class="unlock-name">${item.name}</div>
-      <div class="unlock-hint">컬렉션에서 착용할 수 있어요</div>
+      <div class="unlock-title">${t("fx.newItem")}</div>
+      <div class="unlock-name">${t(`item.${itemId}`)}</div>
+      <div class="unlock-hint">${t("fx.equipHint")}</div>
     </div>`;
   layer().appendChild(el);
   requestAnimationFrame(() => el.classList.add("show"));
@@ -59,10 +60,10 @@ export function evolutionOverlay(stage, onClosed) {
   const isHatch = stage === "baby";
   el.innerHTML = `
     <div class="evolve-inner card">
-      <div class="evolve-text">${isHatch ? "🐣 알이 부화했어요!" : "✨ 진화했어요! ✨"}</div>
+      <div class="evolve-text">${isHatch ? t("fx.hatched") : t("fx.evolved")}</div>
       <canvas class="evolve-canvas" width="120" height="120"></canvas>
-      <div class="evolve-stage">${STAGE_LABEL[stage] || stage} 단계</div>
-      <button class="btn btn-primary evolve-close">좋았어!</button>
+      <div class="evolve-stage">${t("fx.stageOf", { stage: t(`stage.${stage}`) })}</div>
+      <button class="btn btn-primary evolve-close">${t("fx.nice")}</button>
     </div>`;
   layer().appendChild(el);
 
@@ -95,10 +96,3 @@ async function drawStageSprite(canvas, stage) {
   drawFace(ctx, stage, x, y, "happy", false);
   meta.scale = saved;
 }
-
-export const STAGE_LABEL = {
-  egg: "알",
-  baby: "아기",
-  teen: "청소년",
-  adult: "어른",
-};

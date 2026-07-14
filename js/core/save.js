@@ -6,7 +6,19 @@ import { defaultSave } from "../game/state.js";
 const KEY = "vp.save";
 
 // index N migrates schemaVersion N+1 → N+2
-const migrations = [];
+const migrations = [
+  // v1 → v2: feeding mechanic removed; UI language setting added.
+  (raw) => {
+    if (raw.pet && typeof raw.pet === "object") {
+      delete raw.pet.fullness;
+      delete raw.pet.fullnessZeroAt;
+      delete raw.pet.dormant;
+      delete raw.pet.food;
+      delete raw.pet.lastIdleFoodAt;
+    }
+    return raw;
+  },
+];
 
 export const CURRENT_SCHEMA = migrations.length + 1;
 

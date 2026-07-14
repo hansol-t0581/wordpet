@@ -1,6 +1,6 @@
 // Tiny pub/sub bus. Emitters never know listeners (architecture.md §2).
-// Events: state:changed, pet:fed, pet:woke, pet:leveled, pet:evolved,
-//         review:completed, reward:unlocked, gacha:rolled
+// Events: state:changed, pet:leveled, pet:evolved, review:completed,
+//         reward:unlocked, gacha:rolled, lang:changed
 
 const handlers = new Map();
 

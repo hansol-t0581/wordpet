@@ -5,7 +5,7 @@ import { getState } from "../core/store.js";
 import { mood as petMood, stageForLevel } from "../game/pet.js";
 import { kstDate } from "../core/kst.js";
 import { now } from "../core/clock.js";
-import { STAGES, ACCESSORIES, PALETTE, drawMap, drawFace, drawLeafBlanket, stageSize } from "./sprites.js";
+import { STAGES, ACCESSORIES, drawMap, drawFace, stageSize } from "./sprites.js";
 import { ITEMS } from "../game/items.js";
 
 const VIEW_W = 320;
@@ -205,14 +205,7 @@ export function mountPetView(canvas, opts = {}) {
     // pet position: idle bob (sin), hop (parabola)
     const { w, h } = stageSize(stage);
     const cx = Math.round((VIEW_W - w) / 2);
-    let bobY = 0;
-    if (m === "sleeping") {
-      bobY = Math.sin(t / 900) * 1.2; // slow breathing
-    } else if (m === "wilted") {
-      bobY = 0;
-    } else {
-      bobY = Math.sin(t / 420) * 2.2;
-    }
+    const bobY = Math.sin(t / 420) * 2.2;
     let hopY = 0;
     if (hopStart) {
       const ht = (t - hopStart) / 420;
@@ -254,28 +247,6 @@ export function mountPetView(canvas, opts = {}) {
       const ax = px + Math.round((anchor[0] - accW / 2 + 0.5 + acc.dx) * meta.scale);
       const ay = py + Math.round((anchor[1] + acc.dy) * meta.scale);
       drawMap(ctx, acc.map, ax, ay, meta.scale);
-    }
-
-    // dormant / sleeping: leaf blanket + Zzz
-    if (m === "sleeping") {
-      drawLeafBlanket(ctx, px - meta.scale, py + h * 0.45, w + meta.scale, meta.scale);
-      const zt = (t / 1000) % 3;
-      ctx.fillStyle = PALETTE.K;
-      ctx.font = "bold 13px monospace";
-      for (let i = 0; i < 3; i++) {
-        if (zt > i) {
-          ctx.globalAlpha = Math.max(0, 1 - (zt - i));
-          ctx.fillText("z", VIEW_W / 2 + w * 0.4 + i * 9, py - 6 - i * 11);
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    // wilted sweat drop
-    if (m === "wilted") {
-      ctx.fillStyle = "#8fd3f0";
-      const dropT = (t / 800) % 1;
-      ctx.fillRect(px + w * 0.82, py + h * 0.25 + dropT * 6, 4, 6);
     }
 
     // particles

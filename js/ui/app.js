@@ -1,11 +1,13 @@
-// Boot (architecture.md §4): load save → offline tick → reconcile → mount UI.
-// Also: router, bottom nav, first-run naming, welcome-back summary, SW.
+// Boot (architecture.md §4): load save → idle-coin accrual → reconcile → mount
+// UI. Also: router, bottom nav, first-run naming, welcome-back toast, SW,
+// UI language (KO/EN).
 
 import { load, persist } from "../core/save.js";
 import { initStore, getState, update } from "../core/store.js";
 import { now } from "../core/clock.js";
 import { kstDate } from "../core/kst.js";
-import { offlineTick } from "../game/pet.js";
+import { on } from "../core/events.js";
+import { t, setLang } from "../core/i18n.js";
 import { accrueIdleCoins } from "../game/economy.js";
 import { reconcile } from "../game/rewards.js";
 import { renderHome } from "./screens/home.js";
@@ -25,10 +27,10 @@ const SCREENS = {
 };
 
 const NAV = [
-  { id: "home", label: "홈", icon: "🏠" },
-  { id: "collection", label: "컬렉션", icon: "👒" },
-  { id: "gacha", label: "뽑기", icon: "🎰" },
-  { id: "settings", label: "설정", icon: "⚙️" },
+  { id: "home", icon: "🏠" },
+  { id: "collection", icon: "👒" },
+  { id: "gacha", icon: "🎰" },
+  { id: "settings", icon: "⚙️" },
 ];
 
 let cleanup = null;
@@ -48,29 +50,28 @@ const ctx = {
   },
 };
 
-function mountNav() {
+function renderNav() {
   const nav = document.getElementById("nav");
   nav.innerHTML = NAV.map(
-    (n) => `<button class="nav-btn" data-screen="${n.id}"><span class="nav-icon">${n.icon}</span><span class="nav-label">${n.label}</span></button>`,
+    (n) => `<button class="nav-btn ${n.id === current ? "active" : ""}" data-screen="${n.id}"><span class="nav-icon">${n.icon}</span><span class="nav-label">${t(`nav.${n.id}`)}</span></button>`,
   ).join("");
-  nav.addEventListener("click", (e) => {
-    const btn = e.target.closest(".nav-btn");
-    if (!btn || btn.dataset.screen === current) return;
-    sfx.tap();
-    ctx.go(btn.dataset.screen);
-  });
 }
 
-/** Apply elapsed time (fullness, food, coins). Returns what was banked. */
+function applyLang() {
+  setLang(getState().player.settings.lang);
+  document.documentElement.lang = getState().player.settings.lang;
+  document.title = t("app.title");
+}
+
+/** Apply elapsed time (idle coins, date rollover). Returns coins banked. */
 function applyTime() {
-  let food = 0;
   let coins = 0;
   update((s) => {
-    food = offlineTick(s, now());
     coins = accrueIdleCoins(s, now());
     reconcile(s, kstDate(now()));
+    s.player.lastSeenAt = now();
   });
-  return { food, coins };
+  return coins;
 }
 
 function firstRunModal() {
@@ -79,10 +80,10 @@ function firstRunModal() {
   modal.innerHTML = `
     <div class="modal card">
       <div class="first-run-emoji">🥚</div>
-      <h2>알을 발견했어요!</h2>
-      <p>영어 단어를 공부하면 알이 부화하고<br>펫이 무럭무럭 자라요.<br>이름을 지어 줄까요?</p>
+      <h2>${t("firstrun.title")}</h2>
+      <p>${t("firstrun.body")}</p>
       <input type="text" id="fr-name" maxlength="8" value="콩이" />
-      <button class="btn btn-primary btn-big" id="fr-ok">함께 시작하기!</button>
+      <button class="btn btn-primary btn-big" id="fr-ok">${t("firstrun.start")}</button>
     </div>`;
   document.getElementById("fx-layer").appendChild(modal);
   modal.querySelector("#fr-ok").addEventListener("click", () => {
@@ -94,7 +95,7 @@ function firstRunModal() {
     });
     sfx.unlock();
     modal.remove();
-    toast(`${name}(이)와 함께 시작해요! 공부하면 알이 부화해요`, { icon: "🥚", duration: 3400 });
+    toast(t("firstrun.toast", { name }), { icon: "🥚", duration: 3400 });
   });
 }
 
@@ -102,10 +103,26 @@ function boot() {
   const save = load(now());
   initStore(save);
   persist(save);
+  applyLang();
 
-  const gained = applyTime();
+  const coins = applyTime();
 
-  mountNav();
+  const nav = document.getElementById("nav");
+  renderNav();
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest(".nav-btn");
+    if (!btn || btn.dataset.screen === current) return;
+    sfx.tap();
+    ctx.go(btn.dataset.screen);
+  });
+
+  // language switch (from settings): re-label nav + re-render the screen
+  on("lang:changed", () => {
+    applyLang();
+    renderNav();
+    ctx.go(current);
+  });
+
   ctx.go("home");
 
   // one-time audio unlock on the first gesture anywhere
@@ -113,14 +130,11 @@ function boot() {
 
   if (!getState().player.named) {
     firstRunModal();
-  } else if (gained.food > 0 || gained.coins >= 4) {
-    const parts = [];
-    if (gained.coins > 0) parts.push(`🪙 +${gained.coins}`);
-    if (gained.food > 0) parts.push(`🍖 +${gained.food}`);
-    toast(`다시 만나서 반가워요! ${parts.join(" · ")}`, { icon: "🌱", duration: 3200 });
+  } else if (coins >= 4) {
+    toast(t("welcome.back", { coins }), { icon: "🌱", duration: 3200 });
   }
 
-  // periodic tick while the app is open (decay, idle food/coins, date rollover)
+  // periodic tick while the app is open (idle coins, date rollover)
   setInterval(() => {
     applyTime();
   }, 30000);
@@ -128,10 +142,8 @@ function boot() {
   // catch up whenever the app returns to the foreground; save on hide
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      const g = applyTime();
-      if (g.food > 0 || g.coins >= 4) {
-        toast(`다시 만나서 반가워요! ${[g.coins > 0 ? `🪙 +${g.coins}` : "", g.food > 0 ? `🍖 +${g.food}` : ""].filter(Boolean).join(" · ")}`, { icon: "🌱" });
-      }
+      const coins = applyTime();
+      if (coins >= 4) toast(t("welcome.back", { coins }), { icon: "🌱" });
     } else {
       update((s) => {
         s.player.lastSeenAt = now();

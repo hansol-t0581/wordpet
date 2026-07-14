@@ -7,14 +7,13 @@ import { hash } from "../core/rng.js";
 import { ALL_CARDS } from "./content.js";
 import { buildDeck, PRACTICE_CARDS_PER_DAY } from "./deck.js";
 import { answerCard } from "./srs.js";
-import { addXp, FOOD_MAX } from "./pet.js";
+import { addXp } from "./pet.js";
 import { markStudied, checkMilestones } from "./rewards.js";
 import { sessionCoins } from "./economy.js";
 
 export const XP_PASS_FIRST_TRY = 10;
 export const XP_RETRY = 5;
 export const XP_PRACTICE = 5;
-export const SESSION_FOOD = 2;
 
 export function startSession(today) {
   const s = getState();
@@ -138,7 +137,6 @@ export function completeSession(session, today) {
   let summary = null;
   update((s) => {
     const firstStudyToday = s.rewards.streak.lastStudyDate !== today;
-    s.pet.food = Math.min(FOOD_MAX, s.pet.food + SESSION_FOOD);
     const coins = sessionCoins(session.correct);
     s.economy.coins += coins;
     s.rewards.totals.sessionsAllTime += 1;
@@ -149,7 +147,6 @@ export function completeSession(session, today) {
     summary = {
       xp: session.xpEarned,
       coins,
-      food: SESSION_FOOD,
       streakNow: s.rewards.streak.current,
       practice: session.practice,
       unlocked,

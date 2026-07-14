@@ -53,11 +53,6 @@ export const sfx = {
     tone(200, { dur: 0.18, type: "sawtooth", vol: 0.1 });
     tone(150, { at: 0.12, dur: 0.2, type: "sawtooth", vol: 0.08 });
   },
-  feed() {
-    tone(520, { dur: 0.07, type: "triangle", vol: 0.18 });
-    tone(390, { at: 0.09, dur: 0.07, type: "triangle", vol: 0.18 });
-    tone(520, { at: 0.18, dur: 0.07, type: "triangle", vol: 0.16 });
-  },
   coin() {
     tone(990, { dur: 0.06, vol: 0.1 });
     tone(1320, { at: 0.06, dur: 0.16, vol: 0.1 });
@@ -83,10 +78,6 @@ export const sfx = {
     tone(784, { dur: 0.1, type: "triangle", vol: 0.18 });
     tone(988, { at: 0.1, dur: 0.1, type: "triangle", vol: 0.18 });
     tone(1175, { at: 0.2, dur: 0.24, type: "triangle", vol: 0.18 });
-  },
-  wake() {
-    tone(440, { dur: 0.1, type: "triangle", slide: 220 });
-    tone(660, { at: 0.12, dur: 0.18, type: "triangle" });
   },
   hop() {
     tone(500, { dur: 0.08, type: "triangle", vol: 0.1, slide: 300 });

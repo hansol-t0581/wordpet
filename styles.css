@@ -279,12 +279,10 @@ body {
 }
 
 .xp-fill { background: linear-gradient(90deg, var(--sun), #f0a860); }
-.full-fill { background: linear-gradient(90deg, var(--mint), var(--mint-dark)); }
-.full-fill.low { background: linear-gradient(90deg, #f2a0a0, var(--coral)); }
 
 .action-row {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
 }
 
@@ -697,6 +695,13 @@ body.no-nav #nav { display: none; }
 
 .setting-row { display: flex; gap: 8px; align-items: center; }
 .setting-col { display: flex; flex-direction: column; gap: 8px; }
+
+.lang-row .lang-btn { flex: 1; }
+.lang-btn.lang-active {
+  background: var(--mint);
+  border-color: var(--mint-dark);
+  box-shadow: inset 0 -2px 0 var(--mint-dark);
+}
 .setting-desc { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; margin: 0 0 10px; line-height: 1.5; }
 .setting-status { font-size: 13px; margin-top: 8px; }
 

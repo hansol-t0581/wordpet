@@ -3,8 +3,9 @@
 
 import { getState, update } from "../../core/store.js";
 import { on } from "../../core/events.js";
+import { t } from "../../core/i18n.js";
 import { rollGacha, GACHA_COST, DUPLICATE_REFUND } from "../../game/economy.js";
-import { ITEMS, GACHA_POOL, GACHA_ODDS, RARITY_LABEL } from "../../game/items.js";
+import { GACHA_POOL, GACHA_ODDS } from "../../game/items.js";
 import { sfx } from "../audio.js";
 
 const ITEM_EMOJI = {
@@ -17,7 +18,7 @@ export function renderGacha(root) {
   root.innerHTML = `
     <div class="screen gacha-screen">
       <header class="screen-header">
-        <h1>🎰 캡슐 뽑기</h1>
+        <h1>${t("gacha.title")}</h1>
         <span class="chip coin-chip" id="coin-chip"></span>
       </header>
 
@@ -32,13 +33,13 @@ export function renderGacha(root) {
         </div>
       </div>
 
-      <button class="btn btn-primary btn-big" id="roll-btn">캡슐 뽑기 (${GACHA_COST} 🪙)</button>
-      <p class="gacha-note">코인은 학습과 기다림으로만 모여요. 뽑기는 꾸미기 아이템만 나와요.</p>
+      <button class="btn btn-primary btn-big" id="roll-btn">${t("gacha.roll", { n: GACHA_COST })}</button>
+      <p class="gacha-note">${t("gacha.note")}</p>
 
       <section class="card odds-card">
-        <h2 class="section-title">📋 확률과 아이템 (전부 공개!)</h2>
+        <h2 class="section-title">${t("gacha.oddsTitle")}</h2>
         <div id="odds-list"></div>
-        <p class="gacha-note">이미 가진 아이템이 나오면 ${DUPLICATE_REFUND} 🪙로 돌려받아요.</p>
+        <p class="gacha-note">${t("gacha.dupNote", { n: DUPLICATE_REFUND })}</p>
       </section>
     </div>
   `;
@@ -60,29 +61,28 @@ export function renderGacha(root) {
       const items = GACHA_POOL[rarity]
         .map((id) => {
           const owned = s.economy.owned.includes(id);
-          return `<span class="odds-item ${owned ? "owned" : ""}">${ITEM_EMOJI[id]} ${ITEMS[id].name}${owned ? " ✓" : ""}</span>`;
+          return `<span class="odds-item ${owned ? "owned" : ""}">${ITEM_EMOJI[id]} ${t(`item.${id}`)}${owned ? " ✓" : ""}</span>`;
         })
         .join("");
       row.innerHTML = `
-        <div class="odds-head"><b>${RARITY_LABEL[rarity]}</b> <span>${Math.round(GACHA_ODDS[rarity] * 100)}%</span></div>
+        <div class="odds-head"><b>${t(`rarity.${rarity}`)}</b> <span>${Math.round(GACHA_ODDS[rarity] * 100)}%</span></div>
         <div class="odds-items">${items}</div>`;
       odds.appendChild(row);
     }
   }
 
   function resultModal(result) {
-    const item = ITEMS[result.itemId];
     const modal = document.createElement("div");
     modal.className = "modal-backdrop";
     modal.innerHTML = `
       <div class="modal card gacha-result rarity-${result.rarity}">
-        <div class="gacha-result-rarity">${RARITY_LABEL[result.rarity]}</div>
+        <div class="gacha-result-rarity">${t(`rarity.${result.rarity}`)}</div>
         <div class="gacha-result-emoji">${ITEM_EMOJI[result.itemId]}</div>
-        <div class="gacha-result-name">${item.name}</div>
+        <div class="gacha-result-name">${t(`item.${result.itemId}`)}</div>
         ${result.duplicate
-          ? `<div class="gacha-result-dup">이미 가지고 있어요! +${result.refund} 🪙 환급</div>`
-          : `<div class="gacha-result-new">NEW! 컬렉션에서 사용할 수 있어요</div>`}
-        <button class="btn btn-primary" id="g-ok">확인</button>
+          ? `<div class="gacha-result-dup">${t("gacha.dupResult", { n: result.refund })}</div>`
+          : `<div class="gacha-result-new">${t("gacha.newResult")}</div>`}
+        <button class="btn btn-primary" id="g-ok">${t("gacha.ok")}</button>
       </div>`;
     root.appendChild(modal);
     modal.querySelector("#g-ok").addEventListener("click", () => {
