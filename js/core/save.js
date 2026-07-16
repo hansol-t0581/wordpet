@@ -7,7 +7,9 @@ const KEY = "vp.save";
 
 // index N migrates schemaVersion N+1 → N+2
 const migrations = [
-  // v1 → v2: feeding mechanic removed; UI language setting added.
+  // v1 → v2: feeding mechanic removed; UI language setting added. Saves from
+  // the Korean-only build pin themselves to Korean — the English default that
+  // arrived in v3 is for new installs, not a language change under students.
   (raw) => {
     if (raw.pet && typeof raw.pet === "object") {
       delete raw.pet.fullness;
@@ -16,6 +18,15 @@ const migrations = [
       delete raw.pet.food;
       delete raw.pet.lastIdleFoodAt;
     }
+    if (raw.player && typeof raw.player === "object") {
+      if (!raw.player.settings || typeof raw.player.settings !== "object") raw.player.settings = {};
+      if (!raw.player.settings.lang) raw.player.settings.lang = "ko";
+    }
+    return raw;
+  },
+  // v2 → v3: exam mode removed.
+  (raw) => {
+    if (raw.player && raw.player.settings) delete raw.player.settings.examModeUntil;
     return raw;
   },
 ];

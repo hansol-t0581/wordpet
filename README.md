@@ -1,70 +1,81 @@
-# 단어펫 (WordPet)
+# WordPet (단어펫)
 
-영어 단어를 공부해야만 자라는 픽셀 펫 키우기 게임. 한솔 선생님의 중학생 영어 수업용 —
-과금 없음, 광고 없음, 서버 없음, 계정 없음. 모든 데이터는 학생 폰 안에만 저장됩니다.
+A pixel pet that grows **only** when you study English words. Built for Hansol Teacher's
+Korean middle-school English class — no payments, no ads, no servers, no accounts.
+Every byte of student data stays in the student's own browser.
 
-## 실행 방법
+The game interface ships in **English by default** and can be switched to Korean in
+Settings. Word meanings are always Korean↔English, since the learners are Korean.
 
-빌드 도구가 전혀 필요 없는 순수 정적 웹앱입니다 (HTML + CSS + 바닐라 JS 모듈).
+**Live:** https://hansol-t0581.github.io/wordpet/ · **Guide:** [guide.html](guide.html)
+
+## Running it
+
+A pure static web app — no build step, no toolchain (HTML + CSS + vanilla ES modules).
 
 ```bash
-# 로컬에서 실행 (아무 정적 서버나 가능)
 python3 scripts/serve.py 5180
 # → http://127.0.0.1:5180
 ```
 
-- **테스트**: 브라우저에서 `/tests.html` 열기 — SRS 10개 검증 벡터(systems.md §4),
-  펫 무드/저장 마이그레이션, 스트릭/유예(§5), 덱 빌더, 경제 로직, i18n 등 40여 개 테스트.
-- **아이콘 재생성**: `python3 scripts/gen_icons.py`
-- **게임 가이드북 재생성**: `python3 scripts/gen_guide.py` → `guide.html` 생성.
-  PDF(`wordpet-guide.pdf`)로 뽑으려면 각 페이지를 헤드리스 크롬 스크린샷으로 찍어
-  Pillow로 합칩니다 (이 머신의 헤드리스 크롬 print-to-pdf는 한글에서 실패).
+- **Tests:** open `/tests.html` in a browser — ~40 tests covering the 10 SRS vectors
+  (systems.md §4), pet mood, save migrations, streak/grace (§5), the deck builder,
+  the coin economy, and i18n.
+- **Regenerate icons:** `python3 scripts/gen_icons.py`
+- **Regenerate the game guide:** `python3 scripts/gen_guide.py` → writes `guide.html`
+  (a single self-contained English document; the pet sprites are inlined as SVG built
+  from the same pixel maps the game uses).
 
-## 배포 (GitHub Pages)
+## Deploying (GitHub Pages)
 
-빌드 단계가 없으므로 저장소를 그대로 푸시하고 Pages를 켜면 끝입니다.
-Settings → Pages → Deploy from branch → main / root. HTTPS로 서비스되면
-서비스 워커가 등록되어 오프라인에서도 동작하고, 홈 화면에 설치(PWA)할 수 있습니다.
-학생들에게는 QR 코드로 링크를 나눠 주세요.
+There is no build, so push the repo and turn Pages on: Settings → Pages → Deploy from
+branch → main / root. Over HTTPS the service worker registers, the game works offline,
+and it can be installed to the home screen as a PWA. Hand students the QR code.
 
-## 단어 추가하는 법
+When you add a file, add its path to `ASSETS` in `sw.js` and bump the `CACHE` version so
+offline students pick it up.
 
-1. `js/content/m1-u1.js`를 복사해 `m1-u3.js` 같은 새 파일을 만들고 카드를 채웁니다.
-2. `js/game/content.js`에 import 한 줄 + `UNIT_FILES` 배열에 한 줄 추가합니다.
-3. (배포용) `sw.js`의 ASSETS 목록에도 새 파일 경로를 추가하고 `CACHE` 버전을 올립니다.
+## Adding words
 
-카드 형식: `{ id, en, kr, pos, formats, cloze? }`. **id는 한 번 쓰면 절대 바꾸거나
-재사용하지 마세요** — 학생의 복습 스케줄이 id에 연결됩니다.
+1. Copy `js/content/m1-u1.js` to a new file such as `m1-u3.js` and fill in the cards.
+2. Add an import line plus an entry in the `UNIT_FILES` array in `js/game/content.js`.
+3. For deploys, add the new path to `ASSETS` in `sw.js` and bump `CACHE`.
 
-## 게임 규칙 (docs 스펙 그대로 구현)
+Card shape: `{ id, en, kr, pos, formats, cloze? }`. **Never change or reuse an `id`** —
+each student's review schedule is keyed to it.
 
-- **성장은 오직 학습으로만**: 경험치는 문제를 맞혀야만 얻습니다 (첫 시도 정답 10,
-  재도전 5, 연습 모드 5 — 하루 10장까지). 레벨 10 = 어른 (알→아기→청소년→어른).
-- **SRS-Lite 간격 반복**: SM-2 단순화, 이진 채점, 간격 상한 180일.
-  10개 검증 벡터가 `tests/tests.js`에 LAW로 박혀 있습니다.
-- **하루 덱**: 복습 카드 우선 최대 10장, 새 단어 하루 5장. 복습이 없으면 연습 모드.
-- **먹이 없음, 관리 부담 없음** (v1.1에서 먹이 시스템 제거): 펫은 오직 매일 학습으로만
-  자라고, 며칠 쉬어도 아무것도 잃지 않습니다. 공부한 날엔 기뻐할 뿐입니다.
-- **자리 비움 보상(방치형)**: 시간당 코인 +2 (한 번에 최대 100). 최대 14일까지만 계산.
-- **UI 언어**: 설정에서 한국어 ↔ English 전환 (기본 한국어, `js/core/i18n.js`).
-- **스트릭**: 주 2회 유예 토큰(월–일), 시험 기간 모드(최대 14일)는 스트릭을 지켜줍니다.
-  끊겨도 잔소리 없음 — "다시 만나서 반가워요!"
-- **뽑기는 꾸미기 전용**: 코인(학습+방치)으로만 뽑고, 확률표(60/30/10)와 전체
-  아이템 목록이 게임 안에 공개됩니다. 중복은 30코인 환급. 마일스톤 보상 8종은
-  확률 없이 고정 조건으로 지급.
+## Game rules (as specified in docs)
 
-## 코드 구조 (docs/architecture.md의 3-링 구조)
+- **Growth comes only from studying.** XP is earned by answering correctly (10 first
+  try, 5 on a retry, 5 in practice mode — capped at 10 cards a day). Level 10 = Adult
+  (Egg → Baby → Teen → Adult).
+- **SRS-Lite spaced repetition:** simplified SM-2, binary grading, intervals capped at
+  180 days. The 10 verification vectors in `tests/tests.js` are LAW.
+- **Daily deck:** up to 10 due review cards first, then up to 5 new words a day. With
+  neither, the session becomes practice mode.
+- **No upkeep, ever** (feeding removed in v1.1): there is no food, hunger or dormancy.
+  The pet is happy on days the student studied and fine otherwise, and a long break
+  costs nothing.
+- **Idle reward:** +2 coins per hour, up to 100 per return, counted over at most 14 days.
+- **Streaks:** 2 grace days per week (Mon–Sun) keep a streak alive through a normal
+  weekend. Breaking one costs nothing but the counter — no nagging.
+- **Gacha is cosmetic only:** capsules are bought with coins (earned by studying and
+  waiting), and the odds table (60/30/10) plus the full item list are published in-game.
+  Duplicates refund 30 coins. The 8 milestone rewards are fixed conditions, never random.
+
+## Code layout (the 3-ring structure from docs/architecture.md)
 
 ```
 js/
-├── core/    # 커널: clock, kst 날짜, rng, 이벤트 버스, 스토어, 저장(마이그레이션+내보내기)
-├── game/    # 순수 도메인 로직 (DOM 없음): pet, srs, deck, rewards, economy, session
-├── content/ # 단어 데이터 (단원별 1파일)
-└── ui/      # 화면: sprites(픽셀 데이터), petview(캔버스), audio(칩튠), fx, screens/
+├── core/    # kernel: clock, KST dates, rng, event bus, store, save (migrations + export), i18n
+├── game/    # pure domain logic (no DOM): pet, srs, deck, rewards, economy, session
+├── content/ # word data (one file per unit)
+└── ui/      # screens: sprites (pixel data), petview (canvas), audio (chiptune), fx, screens/
 ```
 
-규칙: `core`는 아무것도 import하지 않고, `game`은 `core`만, `ui`는 아래 방향만.
-상태 변경은 반드시 도메인 함수 → `store.update()` → `state:changed` 이벤트 순서.
+Rules: `core` imports nothing, `game` imports only `core`, `ui` only imports downward.
+State changes always flow domain function → `store.update()` → `state:changed` event.
+All user-facing copy lives in `js/core/i18n.js` (`en` + `ko`), never in `game/`.
 
-저장: `localStorage["vp.save"]`, 스키마 버전 + 순차 마이그레이션.
-백업: 설정 화면에서 `VP1.` 접두사 base64 코드로 내보내기/가져오기.
+Save: `localStorage["vp.save"]`, schema version + sequential migrations (currently v3).
+Backup: export/import a `VP1.`-prefixed base64 code from the Settings screen.

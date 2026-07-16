@@ -1,19 +1,13 @@
-// Streak, grace, exam mode, milestone unlocks (systems.md §5–6).
+// Streak, grace, milestone unlocks (systems.md §5–6).
 
 import { addDays, diffDays, isoWeekId } from "../core/kst.js";
 
 export const GRACE_PER_WEEK = 2;
-export const EXAM_MODE_MAX_DAYS = 14;
-
-function examCovers(s, date) {
-  const until = s.player.settings.examModeUntil;
-  return until !== null && date <= until;
-}
 
 /**
  * Boot-time reconciliation: walk missed days since lastStudyDate (exclusive)
- * up to yesterday; exam days are ignored, grace days consumed, else streak → 0.
- * Also resets daily counters and auto-clears expired exam mode.
+ * up to yesterday; grace days are consumed, else streak → 0.
+ * Also resets daily counters.
  */
 export function reconcile(s, today) {
   if (s.srs.lastCounterDate !== today) {
@@ -27,18 +21,16 @@ export function reconcile(s, today) {
   if (last !== null && diffDays(last, today) > 1) {
     let day = addDays(last, 1);
     while (day < today) {
-      if (!examCovers(s, day)) {
-        const week = isoWeekId(day);
-        if (week !== streak.weekId) {
-          streak.weekId = week;
-          streak.graceUsedThisWeek = 0;
-        }
-        if (streak.graceUsedThisWeek < GRACE_PER_WEEK) {
-          streak.graceUsedThisWeek += 1;
-        } else {
-          streak.current = 0;
-          break;
-        }
+      const week = isoWeekId(day);
+      if (week !== streak.weekId) {
+        streak.weekId = week;
+        streak.graceUsedThisWeek = 0;
+      }
+      if (streak.graceUsedThisWeek < GRACE_PER_WEEK) {
+        streak.graceUsedThisWeek += 1;
+      } else {
+        streak.current = 0;
+        break;
       }
       day = addDays(day, 1);
     }
@@ -49,12 +41,6 @@ export function reconcile(s, today) {
   if (streak.weekId !== thisWeek) {
     streak.weekId = thisWeek;
     streak.graceUsedThisWeek = 0;
-  }
-
-  // exam mode auto-clears past its date
-  const until = s.player.settings.examModeUntil;
-  if (until !== null && today > until) {
-    s.player.settings.examModeUntil = null;
   }
 }
 

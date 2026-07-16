@@ -1,16 +1,16 @@
 // Canvas scene renderer: background, ambient particles, the pet (idle bob,
-// blink, hop, sleep), equipped accessories. One rAF loop per mounted canvas.
+// blink, hop), equipped accessories. One rAF loop per mounted canvas.
+//
+// The scene is 320 logical units wide; its height follows the canvas element's
+// aspect ratio, so the same code fills the full-bleed home stage and the small
+// collection preview. Everything vertical is measured from `groundY`.
 
 import { getState } from "../core/store.js";
-import { mood as petMood, stageForLevel } from "../game/pet.js";
-import { kstDate } from "../core/kst.js";
-import { now } from "../core/clock.js";
+import { stageForLevel } from "../game/pet.js";
 import { STAGES, ACCESSORIES, drawMap, drawFace, stageSize } from "./sprites.js";
 import { ITEMS } from "../game/items.js";
 
 const VIEW_W = 320;
-const VIEW_H = 230;
-const GROUND_Y = 196;
 
 function mulberryish(i) {
   // cheap stable pseudo-random for star/flower placement
@@ -18,8 +18,12 @@ function mulberryish(i) {
   return x - Math.floor(x);
 }
 
-function drawBackground(ctx, bg, t) {
-  const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+function drawBackground(ctx, bg, t, viewH, groundY) {
+  // Sun/clouds/planet were placed for the short 320x230 scene, where they sit
+  // right at the top. On the tall home stage that tucks them under the HUD, so
+  // drop them clear of it.
+  const ornY = groundY > 300 ? 66 : 0;
+  const sky = ctx.createLinearGradient(0, 0, 0, groundY);
   if (bg === "bg-space") {
     sky.addColorStop(0, "#191637");
     sky.addColorStop(1, "#33305e");
@@ -34,12 +38,13 @@ function drawBackground(ctx, bg, t) {
     sky.addColorStop(1, "#e8f8ee");
   }
   ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, VIEW_W, GROUND_Y);
+  ctx.fillRect(0, 0, VIEW_W, groundY);
 
   if (bg === "bg-space") {
+    const starField = groundY - 30;
     for (let i = 0; i < 40; i++) {
       const x = mulberryish(i) * VIEW_W;
-      const y = mulberryish(i + 100) * (GROUND_Y - 30);
+      const y = mulberryish(i + 100) * starField;
       const tw = 0.4 + 0.6 * Math.abs(Math.sin(t / 700 + i));
       ctx.fillStyle = `rgba(255,255,240,${tw})`;
       const size = i % 7 === 0 ? 3 : 2;
@@ -48,40 +53,42 @@ function drawBackground(ctx, bg, t) {
     // ringed planet
     ctx.fillStyle = "#f0a35e";
     ctx.beginPath();
-    ctx.arc(262, 52, 17, 0, Math.PI * 2);
+    ctx.arc(262, 52 + ornY, 17, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "#ffd9a0";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.ellipse(262, 54, 28, 8, -0.25, 0, Math.PI * 2);
+    ctx.ellipse(262, 54 + ornY, 28, 8, -0.25, 0, Math.PI * 2);
     ctx.stroke();
   } else if (bg === "bg-beach") {
     // sun
     ctx.fillStyle = "#ffe08a";
     ctx.beginPath();
-    ctx.arc(266, 46, 20, 0, Math.PI * 2);
+    ctx.arc(266, 46 + ornY, 20, 0, Math.PI * 2);
     ctx.fill();
-    // sea
+    // sea meets the sand at the ground line
+    const seaTop = groundY - 56;
     ctx.fillStyle = "#5db8dd";
-    ctx.fillRect(0, 140, VIEW_W, GROUND_Y - 140);
+    ctx.fillRect(0, seaTop, VIEW_W, groundY - seaTop);
     ctx.fillStyle = "rgba(255,255,255,0.65)";
     for (let i = 0; i < 5; i++) {
       const wx = ((t / 40 + i * 90) % (VIEW_W + 60)) - 30;
-      ctx.fillRect(wx, 150 + i * 9, 26, 3);
+      ctx.fillRect(wx, seaTop + 10 + i * 9, 26, 3);
     }
   } else if (bg === "bg-sakura") {
-    // tree trunk on the side
+    // tree rooted on the ground line (ty = trunk top, trunk is 80 tall)
+    const ty = groundY - 80;
     ctx.fillStyle = "#8a6d4f";
-    ctx.fillRect(24, 90, 12, 80);
-    ctx.fillRect(30, 74, 10, 30);
+    ctx.fillRect(24, ty, 12, 80);
+    ctx.fillRect(30, ty - 16, 10, 30);
     ctx.fillStyle = "#f7b8cd";
-    for (const [bx, by, r] of [[30, 70, 26], [58, 62, 22], [12, 60, 20], [42, 44, 24]]) {
+    for (const [bx, by, r] of [[30, ty - 20, 26], [58, ty - 28, 22], [12, ty - 30, 20], [42, ty - 46, 24]]) {
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.fillStyle = "#fbcfdd";
-    for (const [bx, by, r] of [[26, 58, 16], [50, 50, 15]]) {
+    for (const [bx, by, r] of [[26, ty - 32, 16], [50, ty - 40, 15]]) {
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, Math.PI * 2);
       ctx.fill();
@@ -90,10 +97,10 @@ function drawBackground(ctx, bg, t) {
     // default meadow: sun + clouds
     ctx.fillStyle = "#ffe08a";
     ctx.beginPath();
-    ctx.arc(272, 44, 18, 0, Math.PI * 2);
+    ctx.arc(272, 44 + ornY, 18, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.9)";
-    for (const [cx, cy, sp] of [[60, 46, 14], [180, 30, 11]]) {
+    for (const [cx, cy, sp] of [[60, 46 + ornY, 14], [180, 30 + ornY, 11]]) {
       const drift = (t / 240 + cx) % (VIEW_W + 90) - 45;
       ctx.beginPath();
       ctx.arc(drift, cy, sp, 0, Math.PI * 2);
@@ -106,25 +113,25 @@ function drawBackground(ctx, bg, t) {
   // ground
   if (bg === "bg-space") {
     ctx.fillStyle = "#4a4680";
-    ctx.fillRect(0, GROUND_Y, VIEW_W, VIEW_H - GROUND_Y);
+    ctx.fillRect(0, groundY, VIEW_W, viewH - groundY);
     ctx.fillStyle = "#5b5794";
     for (let i = 0; i < 8; i++) {
-      ctx.fillRect(mulberryish(i + 300) * VIEW_W, GROUND_Y + 6 + mulberryish(i + 400) * 20, 8, 4);
+      ctx.fillRect(mulberryish(i + 300) * VIEW_W, groundY + 6 + mulberryish(i + 400) * 20, 8, 4);
     }
   } else if (bg === "bg-beach") {
     ctx.fillStyle = "#f2dcab";
-    ctx.fillRect(0, GROUND_Y, VIEW_W, VIEW_H - GROUND_Y);
+    ctx.fillRect(0, groundY, VIEW_W, viewH - groundY);
     ctx.fillStyle = "#e6c98e";
     for (let i = 0; i < 7; i++) {
-      ctx.fillRect(mulberryish(i + 500) * VIEW_W, GROUND_Y + 8 + mulberryish(i + 600) * 18, 10, 3);
+      ctx.fillRect(mulberryish(i + 500) * VIEW_W, groundY + 8 + mulberryish(i + 600) * 18, 10, 3);
     }
   } else {
     ctx.fillStyle = bg === "bg-sakura" ? "#cfe8b8" : "#a8dd9c";
-    ctx.fillRect(0, GROUND_Y, VIEW_W, VIEW_H - GROUND_Y);
+    ctx.fillRect(0, groundY, VIEW_W, viewH - groundY);
     ctx.fillStyle = bg === "bg-sakura" ? "#f7b8cd" : "#f7d154";
     for (let i = 0; i < 6; i++) {
       const fx = mulberryish(i + 700) * VIEW_W;
-      const fy = GROUND_Y + 8 + mulberryish(i + 800) * 18;
+      const fy = groundY + 8 + mulberryish(i + 800) * 18;
       ctx.fillRect(fx, fy, 4, 4);
       ctx.fillStyle = i % 2 ? "#fdfdf6" : ctx.fillStyle;
     }
@@ -133,14 +140,37 @@ function drawBackground(ctx, bg, t) {
 
 /**
  * Mount the pet scene onto a canvas. Returns a controller:
- *   { hop(), hearts(), sparkle(), celebrate(), destroy() }
+ *   { hop(), hearts(), sparkle(), celebrate(), destroy(), onTap(fn), headTopPx() }
+ *
+ * opts.bottomInset (CSS px) lifts the ground line by that much, so a full-bleed
+ * stage can run under the nav bar without the pet standing behind it.
  */
 export function mountPetView(canvas, opts = {}) {
   const ctx = canvas.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  canvas.width = VIEW_W * dpr;
-  canvas.height = VIEW_H * dpr;
-  ctx.imageSmoothingEnabled = false;
+
+  let viewH = 230;
+  let groundY = 196;
+  let cssW = 0;
+  let cssH = 0;
+
+  /** Match the backing store to the element's box; recomputes the ground line. */
+  function syncSize() {
+    const w = canvas.clientWidth || VIEW_W;
+    const h = canvas.clientHeight || 230;
+    if (w === cssW && h === cssH) return;
+    cssW = w;
+    cssH = h;
+    viewH = Math.max(160, Math.round((VIEW_W * h) / w));
+    // ground band: the classic 34 units on short scenes, ~9% on tall ones,
+    // plus whatever chrome the caller says is covering the bottom
+    const inset = Math.round((opts.bottomInset || 0) * (VIEW_W / w));
+    groundY = viewH - Math.max(34, Math.round(viewH * 0.09)) - inset;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(VIEW_W * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+  }
 
   let alive = true;
   let hopStart = 0;
@@ -148,10 +178,14 @@ export function mountPetView(canvas, opts = {}) {
   let blinking = false;
   const particles = []; // {x,y,vx,vy,life,age,type,color}
 
+  function currentSize() {
+    return stageSize(stageForLevel(getState().pet.level));
+  }
+
   function spawn(type, count) {
-    const { w } = currentSize();
+    const { w, h } = currentSize();
     const cx = VIEW_W / 2;
-    const topY = GROUND_Y - currentSize().h;
+    const topY = groundY - h;
     for (let i = 0; i < count; i++) {
       if (type === "heart") {
         particles.push({
@@ -161,7 +195,7 @@ export function mountPetView(canvas, opts = {}) {
         });
       } else if (type === "sparkle") {
         particles.push({
-          type, x: cx + (Math.random() - 0.5) * (w + 30), y: topY + Math.random() * (GROUND_Y - topY),
+          type, x: cx + (Math.random() - 0.5) * (w + 30), y: topY + Math.random() * (groundY - topY),
           vx: (Math.random() - 0.5) * 20, vy: -14 - Math.random() * 24,
           life: 1000, age: 0,
         });
@@ -176,22 +210,15 @@ export function mountPetView(canvas, opts = {}) {
     }
   }
 
-  function currentSize() {
-    const s = getState();
-    return stageSize(stageForLevel(s.pet.level));
-  }
-
   function frame(t) {
     if (!alive) return;
+    syncSize();
     const s = getState();
-    const today = kstDate(now());
     const stage = stageForLevel(s.pet.level);
     const meta = STAGES[stage];
-    const m = petMood(s, today);
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-    drawBackground(ctx, s.economy.background, t);
+    ctx.clearRect(0, 0, VIEW_W, viewH);
+    drawBackground(ctx, s.economy.background, t, viewH, groundY);
 
     // ambient particles per background
     if (s.economy.background === "bg-sakura" && Math.random() < 0.06) {
@@ -213,12 +240,12 @@ export function mountPetView(canvas, opts = {}) {
       else hopY = -Math.sin(ht * Math.PI) * 26;
     }
     const px = cx;
-    const py = Math.round(GROUND_Y - h + bobY + hopY);
+    const py = Math.round(groundY - h + bobY + hopY);
 
     // shadow
     ctx.fillStyle = "rgba(59,54,72,0.16)";
     ctx.beginPath();
-    ctx.ellipse(VIEW_W / 2, GROUND_Y - 1, w * 0.42 - hopY * 0.35, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(VIEW_W / 2, groundY - 1, w * 0.42 - hopY * 0.35, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // blink timing
@@ -231,7 +258,7 @@ export function mountPetView(canvas, opts = {}) {
     }
 
     drawMap(ctx, meta.map, px, py, meta.scale);
-    drawFace(ctx, stage, px, py, m, blinking);
+    drawFace(ctx, stage, px, py, "happy", blinking);
 
     // equipped accessories (behind-body items first)
     const equipped = (s.pet.equipped || []).filter((id) => ITEMS[id] && ITEMS[id].slot !== "background");
@@ -289,6 +316,7 @@ export function mountPetView(canvas, opts = {}) {
     requestAnimationFrame(frame);
   }
 
+  syncSize();
   requestAnimationFrame(frame);
 
   return {
@@ -307,14 +335,19 @@ export function mountPetView(canvas, opts = {}) {
     destroy() {
       alive = false;
     },
+    /** Top of the pet's head, in CSS px down from the canvas top. */
+    headTopPx() {
+      const scale = cssH / viewH || 1;
+      return (groundY - currentSize().h) * scale;
+    },
     onTap(handler) {
       canvas.addEventListener("pointerdown", (e) => {
         const rect = canvas.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * VIEW_W;
-        const y = ((e.clientY - rect.top) / rect.height) * VIEW_H;
+        const y = ((e.clientY - rect.top) / rect.height) * viewH;
         const { w, h } = currentSize();
         const left = (VIEW_W - w) / 2;
-        if (x >= left - 12 && x <= left + w + 12 && y >= GROUND_Y - h - 16 && y <= GROUND_Y + 6) {
+        if (x >= left - 12 && x <= left + w + 12 && y >= groundY - h - 16 && y <= groundY + 6) {
           handler();
         }
       });

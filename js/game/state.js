@@ -1,15 +1,16 @@
 // Save schema follows architecture.md §3.1, extended with the coin economy
 // slice (approved 2026-07-13: passive coins + gacha cosmetics; XP stays
 // learning-only). v2 (2026-07-14): feeding removed, UI language added.
+// v3 (2026-07-15): exam mode removed; UI language defaults to English.
 
 export function defaultSave(nowMs) {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     player: {
       createdAt: nowMs,
       lastSeenAt: nowMs,
       named: false,
-      settings: { examModeUntil: null, sound: true, lang: "ko" },
+      settings: { sound: true, lang: "en" },
     },
     pet: {
       name: "콩이",

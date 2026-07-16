@@ -58,7 +58,11 @@ test("happy on a study day, okay otherwise", () => {
   expectEq(mood(s, addDays(TODAY, 1)), "okay", "next day");
 });
 
-test("v1 save with feeding fields migrates clean to v2", () => {
+function asCode(save) {
+  return "VP1." + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(save))));
+}
+
+test("v1 save (feeding + no lang) migrates to v3, pinned to Korean", () => {
   const old = defaultSave(T0);
   old.schemaVersion = 1;
   old.pet.fullness = 42;
@@ -67,15 +71,32 @@ test("v1 save with feeding fields migrates clean to v2", () => {
   old.pet.food = 5;
   old.pet.lastIdleFoodAt = T0;
   old.pet.xp = 500;
+  old.player.settings.examModeUntil = "2026-07-20";
   delete old.player.settings.lang;
-  const code = "VP1." + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(old))));
-  const loaded = importSave(code, T0);
-  expectEq(loaded.schemaVersion, 2, "schema bumped");
+  const loaded = importSave(asCode(old), T0);
+  expectEq(loaded.schemaVersion, 3, "schema bumped");
   expectEq(loaded.pet.fullness, undefined, "fullness gone");
   expectEq(loaded.pet.dormant, undefined, "dormant gone");
   expectEq(loaded.pet.food, undefined, "food gone");
   expectEq(loaded.pet.xp, 500, "xp kept");
-  expectEq(loaded.player.settings.lang, "ko", "lang healed to default");
+  expectEq(loaded.player.settings.examModeUntil, undefined, "exam mode gone");
+  // the English default is for new installs — it must not flip existing students
+  expectEq(loaded.player.settings.lang, "ko", "pre-existing save stays Korean");
+});
+
+test("v2 save keeps its language and drops exam mode", () => {
+  const old = defaultSave(T0);
+  old.schemaVersion = 2;
+  old.player.settings.lang = "ko";
+  old.player.settings.examModeUntil = "2026-07-20";
+  const loaded = importSave(asCode(old), T0);
+  expectEq(loaded.schemaVersion, 3, "schema bumped");
+  expectEq(loaded.player.settings.examModeUntil, undefined, "exam mode gone");
+  expectEq(loaded.player.settings.lang, "ko", "chosen language kept");
+});
+
+test("a fresh save defaults to English", () => {
+  expectEq(defaultSave(T0).player.settings.lang, "en");
 });
 
 suite("Growth (systems.md §3)");
@@ -100,7 +121,7 @@ test("addXp reports hatch as evolution", () => {
 });
 
 // ---------- Streak ----------
-suite("Streak, grace, exam mode (systems.md §5)");
+suite("Streak + grace (systems.md §5)");
 
 function studied(lastStudyDate, current) {
   const s = defaultSave(T0);
@@ -132,21 +153,6 @@ test("three missed days break the streak (best preserved)", () => {
   reconcile(s, "2026-07-12");
   expectEq(s.rewards.streak.current, 0, "reset");
   expectEq(s.rewards.streak.best, 10, "best");
-});
-
-test("exam mode days never consume grace nor break streak", () => {
-  const s = studied("2026-07-06", 3);
-  s.player.settings.examModeUntil = "2026-07-12";
-  reconcile(s, "2026-07-13");
-  expectEq(s.rewards.streak.current, 3, "kept");
-  expectEq(s.rewards.streak.graceUsedThisWeek, 0, "grace untouched");
-});
-
-test("exam mode auto-clears past its date", () => {
-  const s = studied("2026-07-12", 1);
-  s.player.settings.examModeUntil = "2026-07-12";
-  reconcile(s, "2026-07-13");
-  expectEq(s.player.settings.examModeUntil, null);
 });
 
 test("daily counters reset on date change", () => {
@@ -278,11 +284,11 @@ test("ISO week ids (Mon–Sun)", () => {
 });
 
 // ---------- i18n ----------
-suite("i18n (KO default, EN option)");
+suite("i18n (EN default, KO option)");
 
 test("t() translates per language and fills placeholders", () => {
   setLang("ko");
-  expectEq(getLang(), "ko", "default");
+  expectEq(getLang(), "ko", "set to ko");
   expectEq(t("nav.home"), "홈", "ko nav");
   expectEq(t("gacha.roll", { n: 100 }), "캡슐 뽑기 (100 🪙)", "ko template");
   setLang("en");

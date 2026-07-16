@@ -1,21 +1,16 @@
-// Settings: pet name, UI language (KO/EN), exam mode (시험 기간), sound,
-// save export/import, reset.
+// Settings: pet name, UI language (EN/KO), sound, save export/import, reset.
 
 import { getState, update } from "../../core/store.js";
 import { exportSave, importSave, wipeSave, persist } from "../../core/save.js";
 import { initStore } from "../../core/store.js";
 import { emit } from "../../core/events.js";
 import { now } from "../../core/clock.js";
-import { kstDate, addDays } from "../../core/kst.js";
 import { t, getLang } from "../../core/i18n.js";
-import { EXAM_MODE_MAX_DAYS } from "../../game/rewards.js";
 import { sfx } from "../audio.js";
 import { toast } from "../fx.js";
 
 export function renderSettings(root, ctx) {
   const s = getState();
-  const today = kstDate(now());
-  const maxExam = addDays(today, EXAM_MODE_MAX_DAYS);
 
   root.innerHTML = `
     <div class="screen settings-screen">
@@ -35,16 +30,6 @@ export function renderSettings(root, ctx) {
           <button class="btn btn-secondary lang-btn" id="lang-ko" data-lang="ko">🇰🇷 한국어</button>
           <button class="btn btn-secondary lang-btn" id="lang-en" data-lang="en">🇬🇧 English</button>
         </div>
-      </section>
-
-      <section class="card">
-        <h2 class="section-title">${t("settings.exam")}</h2>
-        <p class="setting-desc">${t("settings.examDesc")}</p>
-        <div class="setting-row">
-          <input type="date" id="exam-input" min="${today}" max="${maxExam}" value="${s.player.settings.examModeUntil || ""}" />
-          <button class="btn btn-secondary" id="exam-save">${t("settings.examSet")}</button>
-        </div>
-        <div id="exam-status" class="setting-status"></div>
       </section>
 
       <section class="card">
@@ -95,23 +80,6 @@ export function renderSettings(root, ctx) {
     });
   }
 
-  function refreshExamStatus() {
-    const cur = getState().player.settings.examModeUntil;
-    const statusEl = root.querySelector("#exam-status");
-    if (cur) {
-      statusEl.innerHTML = `${t("settings.examStatus", { date: cur })} <button class="link-btn" id="exam-clear">${t("settings.examClear")}</button>`;
-      statusEl.querySelector("#exam-clear").addEventListener("click", () => {
-        update((st) => {
-          st.player.settings.examModeUntil = null;
-        });
-        toast(t("settings.examCleared"));
-        refreshExamStatus();
-      });
-    } else {
-      statusEl.textContent = "";
-    }
-  }
-
   function refreshSound() {
     root.querySelector("#sound-toggle").textContent = getState().player.settings.sound ? t("settings.soundOn") : t("settings.soundOff");
   }
@@ -124,20 +92,6 @@ export function renderSettings(root, ctx) {
     });
     sfx.tap();
     toast(t("settings.nameChanged", { name }), { icon: "🏷️" });
-  });
-
-  root.querySelector("#exam-save").addEventListener("click", () => {
-    const val = root.querySelector("#exam-input").value;
-    if (!val || val < today || val > maxExam) {
-      toast(t("settings.examInvalid"), { icon: "📅" });
-      return;
-    }
-    update((st) => {
-      st.player.settings.examModeUntil = val;
-    });
-    sfx.tap();
-    toast(t("settings.examOn", { date: val }), { icon: "📝" });
-    refreshExamStatus();
   });
 
   root.querySelector("#sound-toggle").addEventListener("click", () => {
@@ -192,7 +146,6 @@ export function renderSettings(root, ctx) {
   });
 
   refreshLang();
-  refreshExamStatus();
   refreshSound();
 
   return () => {};
