@@ -39,7 +39,9 @@ export function renderCollection(root) {
     </div>
   `;
 
-  const petView = mountPetView(root.querySelector("#preview-canvas"));
+  // The preview is for judging outfits, so the pet holds still and faces us
+  // instead of wandering off mid-decision.
+  const petView = mountPetView(root.querySelector("#preview-canvas"), { wander: false });
 
   function ownedIds() {
     const s = getState();

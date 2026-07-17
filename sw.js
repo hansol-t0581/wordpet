@@ -1,7 +1,7 @@
 // Offline support: precache the app shell, then network-first with cache
 // fallback so updates are picked up whenever the student is online.
 
-const CACHE = "wordpet-v3";
+const CACHE = "wordpet-v6";
 
 const ASSETS = [
   "./",

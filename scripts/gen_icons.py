@@ -1,97 +1,116 @@
-# Generates PWA icons from the baby pet sprite (same pixel map as
-# js/ui/sprites.js). Pure stdlib — writes valid PNGs with zlib.
+# Generates PWA icons from the baby pet sprite.
+#
+# The sprite is PARSED OUT OF js/ui/sprites.js rather than copied here. An
+# earlier version kept its own duplicate of the pixel map and silently fell two
+# redesigns behind the game; reading the real thing means the icon cannot drift
+# again. Pure stdlib — writes valid PNGs with zlib.
+#
 # Usage: python3 scripts/gen_icons.py
+import ast
 import os
+import re
 import struct
 import zlib
 
-PALETTE = {
-    "K": (0x3B, 0x36, 0x48, 255),
-    "G": (0x8F, 0xD9, 0xA8, 255),
-    "g": (0x6F, 0xBF, 0x8C, 255),
-    "H": (0xAE, 0xE8, 0xC2, 255),
-    "X": (0xFF, 0xFF, 0xFF, 255),
-}
-
-BABY = [
-    "...KKKKKKK...",
-    "..KGGGGGGGK..",
-    ".KGHGGGGGGGK.",
-    ".KGGGGGGGGGK.",
-    "KGGGGGGGGGGGK",
-    "KGGGGGGGGGGGK",
-    "KGGGGGGGGGGGK",
-    ".KGGGGGGGGgK.",
-    "..KGGGGGGgK..",
-    "...KKKKKKK...",
-    "..KgK...KgK..",
-    "...K.....K...",
-]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPRITES = os.path.join(ROOT, "js", "ui", "sprites.js")
 
 BG = (0xAE, 0xE3, 0xF5, 255)
 GROUND = (0xA8, 0xDD, 0x9C, 255)
+BLUSH = (0xF7, 0xA8, 0xB8, 255)
+MOUTH = (0xD9, 0x6A, 0x6A, 255)
+SS = 4  # supersample factor per map pixel, so the projected face lands cleanly
 
 
-def face_pixels():
-    # eyes (2x2 + white glint), mouth, cheeks — mirrors drawFace(okay)
-    px = {}
-    for ex in (3, 8):
-        for dx in range(2):
-            for dy in range(2):
-                px[(ex + dx, 4 + dy)] = PALETTE["K"]
-        px[(ex + 1, 4)] = PALETTE["X"]
-    px[(6, 6)] = PALETTE["K"]
-    px[(2, 6)] = (0xF7, 0xA8, 0xB8, 255)
-    px[(10, 6)] = (0xF7, 0xA8, 0xB8, 255)
-    return px
+def _src():
+    with open(SPRITES, encoding="utf-8") as f:
+        return f.read()
 
 
-def render(size):
+def parse_palette(src):
+    block = re.search(r"export const PALETTE = \{(.*?)\n\};", src, re.S).group(1)
+    pal = {}
+    for key, hexcol in re.findall(r'(\w): "#([0-9a-fA-F]{6})"', block):
+        pal[key] = tuple(int(hexcol[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    return pal
+
+
+def parse_map(src, name):
+    block = re.search(rf"const {name} = \[(.*?)\];", src, re.S).group(1)
+    return re.findall(r'"([^"]*)"', block)
+
+
+def parse_baby(src):
+    """Pull STAGES.baby's scale, face and feet out of the JS object literal."""
+    block = re.search(r"\n  baby: \{(.*?)\n  \},", src, re.S).group(1)
+    face_src = re.search(r"face: \{(.*?)\},", block, re.S).group(1)
+    face = {}
+    for key, val in re.findall(r"(\w+): (\[[^\]]*\]|[\d.]+)", face_src):
+        face[key] = ast.literal_eval(val)
+    feet = ast.literal_eval(re.search(r"feet: (\[\[.*?\]\])", block, re.S).group(1))
+    return face, feet
+
+
+def render(size, pal, body, foot_near, foot_far, face, feet):
     img = [[BG for _ in range(size)] for _ in range(size)]
-    # ground band
     ground_y = int(size * 0.82)
     for y in range(ground_y, size):
         for x in range(size):
             img[y][x] = GROUND
-    # rounded corners → transparent
+
     radius = size // 5
-    for cy, cx in ((radius, radius), (radius, size - 1 - radius),
-                   (size - 1 - radius, radius), (size - 1 - radius, size - 1 - radius)):
-        pass
     for y in range(size):
         for x in range(size):
-            # corner check
             nx = min(x, size - 1 - x)
             ny = min(y, size - 1 - y)
             if nx < radius and ny < radius:
-                dx = radius - nx
-                dy = radius - ny
+                dx, dy = radius - nx, radius - ny
                 if dx * dx + dy * dy > radius * radius:
                     img[y][x] = (0, 0, 0, 0)
 
-    # sprite centered
-    rows = len(BABY)
-    cols = len(BABY[0])
+    rows, cols = len(body), len(body[0])
+    ground_row = max([len(body)] + [fy + len(foot_near) for _, fy in feet])
     scale = max(1, int(size * 0.72) // cols)
     ox = (size - cols * scale) // 2
-    oy = ground_y - rows * scale + scale  # feet on the ground line
-    face = face_pixels()
-    for r in range(rows):
-        for c in range(cols):
-            key = BABY[r][c]
-            color = face.get((c, r)) if (c, r) in face and BABY[r][c] == "G" else None
-            if color is None:
-                if key == ".":
+    oy = ground_y - ground_row * scale
+
+    def put(x, y, color):
+        if 0 <= y < size and 0 <= x < size and img[y][x][3] != 0:
+            img[y][x] = color
+
+    def blit(m, mx, my):
+        for r, row in enumerate(m):
+            for c, key in enumerate(row):
+                if key == "." or key not in pal:
                     continue
-                color = PALETTE.get(key)
-                if color is None:
-                    continue
-            for dy in range(scale):
-                for dx in range(scale):
-                    yy = oy + r * scale + dy
-                    xx = ox + c * scale + dx
-                    if 0 <= yy < size and 0 <= xx < size and img[yy][xx][3] != 0:
-                        img[yy][xx] = color
+                for dy in range(scale):
+                    for dx in range(scale):
+                        put(ox + round((mx + c) * scale) + dx, oy + round((my + r) * scale) + dy, pal[key])
+
+    def rect(cx, cy, w, h, color):
+        # snapped the same way drawFace() snaps, so the face stays crisp
+        x0, y0 = ox + round(cx * scale), oy + round(cy * scale)
+        x1, y1 = ox + round((cx + w) * scale), oy + round((cy + h) * scale)
+        for y in range(y0, max(y1, y0 + 1)):
+            for x in range(x0, max(x1, x0 + 1)):
+                put(x, y, color)
+
+    blit(foot_far, feet[1][0] - 2, feet[1][1])
+    blit(body, 0, 0)
+
+    # happy face, mirroring drawFace()'s arc eyes
+    for key, sc in (("eyeFar", face["farScale"]), ("eyeNear", face["nearScale"])):
+        ex, ey = face[key]
+        rect(ex - 0.5 * sc, ey + 0.5, 0.5 * sc, 0.5, pal["K"])
+        rect(ex, ey, 1 * sc, 0.5, pal["K"])
+        rect(ex + 1 * sc, ey + 0.5, 0.5 * sc, 0.5, pal["K"])
+    mx, my = face["mouth"]
+    rect(mx - 1, my, 2.5, 0.5, pal["K"])
+    rect(mx - 0.5, my + 0.5, 1.5, 0.75, MOUTH)
+    rect(face["cheekFar"][0] - 0.5, face["cheekFar"][1], 1.2, 1, BLUSH)
+    rect(face["cheekNear"][0] - 0.5, face["cheekNear"][1], 1.5, 1, BLUSH)
+
+    blit(foot_near, feet[0][0] - 2, feet[0][1])
     return img
 
 
@@ -115,9 +134,17 @@ def write_png(path, img):
 
 
 if __name__ == "__main__":
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    outdir = os.path.join(root, "icons")
+    src = _src()
+    pal = parse_palette(src)
+    body = parse_map(src, "BABY")
+    foot_near = parse_map(src, "FOOT_NEAR")
+    foot_far = parse_map(src, "FOOT_FAR")
+    face, feet = parse_baby(src)
+    print(f"parsed baby from sprites.js: {len(body[0])}x{len(body)} map, feet={feet}")
+
+    outdir = os.path.join(ROOT, "icons")
     os.makedirs(outdir, exist_ok=True)
-    write_png(os.path.join(outdir, "icon-192.png"), render(192))
-    write_png(os.path.join(outdir, "icon-512.png"), render(512))
-    write_png(os.path.join(outdir, "apple-touch-icon.png"), render(180))
+    args = (pal, body, foot_near, foot_far, face, feet)
+    write_png(os.path.join(outdir, "icon-192.png"), render(192, *args))
+    write_png(os.path.join(outdir, "icon-512.png"), render(512, *args))
+    write_png(os.path.join(outdir, "apple-touch-icon.png"), render(180, *args))

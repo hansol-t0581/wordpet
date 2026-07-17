@@ -64,12 +64,29 @@ export function renderHome(root, ctx) {
   const petView = mountPetView(root.querySelector("#pet-canvas"), { bottomInset: navH + 14 });
   const bubbleEl = root.querySelector("#speech-bubble");
   let bubbleTimer = null;
+  let bubbleRaf = 0;
+
+  /** Track the pet's head: it wanders the belt while the bubble is still up. */
+  function placeBubble() {
+    const head = petView.headPx();
+    const half = bubbleEl.offsetWidth / 2 + 6;
+    const stageW = bubbleEl.parentElement.clientWidth;
+    bubbleEl.style.left = `${Math.max(half, Math.min(stageW - half, head.x))}px`;
+    // ride just above the pet's head, but never up under the HUD
+    bubbleEl.style.top = `${Math.max(96, head.y - 44)}px`;
+  }
 
   function showBubble(text, ms = 2600) {
     bubbleEl.textContent = text;
-    // ride just above the pet's head, but never up under the HUD
-    bubbleEl.style.top = `${Math.max(96, petView.headTopPx() - 44)}px`;
     bubbleEl.hidden = false;
+    placeBubble();
+    cancelAnimationFrame(bubbleRaf);
+    const follow = () => {
+      if (bubbleEl.hidden) return;
+      placeBubble();
+      bubbleRaf = requestAnimationFrame(follow);
+    };
+    bubbleRaf = requestAnimationFrame(follow);
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(() => {
       bubbleEl.hidden = true;
@@ -142,6 +159,7 @@ export function renderHome(root, ctx) {
     document.body.classList.remove("home-stage");
     offState();
     clearTimeout(bubbleTimer);
+    cancelAnimationFrame(bubbleRaf);
     petView.destroy();
   };
 }

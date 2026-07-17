@@ -14,7 +14,7 @@ const DICT = {
 
     // first run
     "firstrun.title": "알을 발견했어요!",
-    "firstrun.body": "영어 단어를 공부하면 알이 부화하고<br>펫이 무럭무럭 자라요.<br>이름을 지어 줄까요?",
+    "firstrun.body": "영어 단어를 공부하면 알이 부화하고<br>{species}(이)가 무럭무럭 자라요.<br>이름을 지어 줄까요?",
     "firstrun.start": "함께 시작하기!",
     "firstrun.toast": "{name}(이)와 함께 시작해요! 공부하면 알이 부화해요",
     "welcome.back": "다시 만나서 반가워요! 🪙 +{coins}",
@@ -34,6 +34,7 @@ const DICT = {
     "bubble.okay.4": "심심해요~ 놀아 줘요!",
 
     // pet stages / parts of speech / rarity
+    "species.name": "치코",
     "stage.egg": "알",
     "stage.baby": "아기",
     "stage.teen": "청소년",
@@ -125,9 +126,9 @@ const DICT = {
     // fx overlays
     "fx.newItem": "🎁 새 아이템!",
     "fx.equipHint": "컬렉션에서 착용할 수 있어요",
-    "fx.hatched": "🐣 알이 부화했어요!",
+    "fx.hatched": "🐣 {species}(이)가 태어났어요!",
     "fx.evolved": "✨ 진화했어요! ✨",
-    "fx.stageOf": "{stage} 단계",
+    "fx.stageOf": "이제 {stage}{particle} 되었어요!",
     "fx.nice": "좋았어!",
 
     // items (milestone + gacha)
@@ -171,7 +172,7 @@ const DICT = {
     "nav.settings": "Settings",
 
     "firstrun.title": "You found an egg!",
-    "firstrun.body": "Study English words and the egg will hatch<br>into a pet that grows and grows.<br>What will you name it?",
+    "firstrun.body": "Study English words and the egg will hatch<br>into a {species} that grows and grows.<br>What will you name it?",
     "firstrun.start": "Let's begin!",
     "firstrun.toast": "Starting out with {name}! Study and the egg will hatch",
     "welcome.back": "Welcome back! 🪙 +{coins}",
@@ -189,6 +190,7 @@ const DICT = {
     "bubble.okay.3": "Shall we learn some words?",
     "bubble.okay.4": "I'm bored~ play with me!",
 
+    "species.name": "Chico",
     "stage.egg": "Egg",
     "stage.baby": "Baby",
     "stage.teen": "Teen",
@@ -275,9 +277,9 @@ const DICT = {
 
     "fx.newItem": "🎁 New item!",
     "fx.equipHint": "Equip it in the Collection",
-    "fx.hatched": "🐣 The egg hatched!",
+    "fx.hatched": "🐣 A {species} hatched!",
     "fx.evolved": "✨ Evolved! ✨",
-    "fx.stageOf": "{stage} stage",
+    "fx.stageOf": "Now {article} {stage}!",
     "fx.nice": "Awesome!",
 
     "item.nametag": "Name Tag",
@@ -325,5 +327,9 @@ export function setLang(l) {
 
 export function t(key, vars) {
   const str = DICT[lang][key] ?? DICT.ko[key] ?? key;
-  return vars ? str.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m)) : str;
+  if (!str.includes("{")) return str;
+  // {species} fills itself from the dictionary so the pet's species is named in
+  // exactly one place per language; callers still override any var they pass.
+  const all = { species: DICT[lang]["species.name"] ?? DICT.ko["species.name"], ...vars };
+  return str.replace(/\{(\w+)\}/g, (m, k) => (all[k] !== undefined ? all[k] : m));
 }

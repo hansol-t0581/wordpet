@@ -299,8 +299,19 @@ test("t() translates per language and fills placeholders", () => {
   expectEq(getLang(), "ko", "invalid lang falls back to ko");
 });
 
-test("every item, milestone, stage and rarity has both translations", () => {
-  const checks = [];
+test("{species} fills itself, in either language, without the caller passing it", () => {
+  setLang("en");
+  expectEq(t("fx.hatched").includes("Chico"), true, "en species auto-filled");
+  expectEq(t("firstrun.body").includes("a Chico that grows"), true, "en species in first-run copy");
+  setLang("ko");
+  expectEq(t("fx.hatched").includes("치코"), true, "ko species auto-filled");
+  // an explicit var still wins over the dictionary default
+  expectEq(t("fx.hatched", { species: "테스트" }).includes("테스트"), true, "caller overrides");
+  expectEq(t("nav.home"), "홈", "strings without placeholders are untouched");
+});
+
+test("every item, milestone, stage, rarity and the species has both translations", () => {
+  const checks = ["species.name"];
   for (const id of Object.keys(ITEMS)) checks.push(`item.${id}`);
   for (const m of MILESTONES) checks.push(`ms.${m.id}`);
   for (const st of ["egg", "baby", "teen", "adult"]) checks.push(`stage.${st}`);
