@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  Sprite contact sheet — an authoring tool, not part of the game.
+
+  Renders every stage through the game's own renderPetBuffer, so what you see
+  here is exactly what the stage draws: same maps, same face code, same walk
+  cycle, same accessory anchors. Judge sprite work here rather than in a
+  redrawn approximation.
+
+      python3 scripts/serve.py 5180
+      open http://127.0.0.1:5180/design/tools/sprite-preview.html
+
+  ?zoom=4 to magnify. Everything composites into one canvas so the sheet can be
+  screenshotted or saved whole. Not precached by sw.js; design/** never is.
+-->
+<meta charset="utf-8" />
+<title>WordPet sprite sheet</title>
+<style>
+  body { background: #f2f7ee; margin: 0; padding: 16px; }
+  @media (prefers-color-scheme: dark) { body { background: #24212f; } }
+  canvas { image-rendering: pixelated; }
+</style>
+<canvas id="sheet"></canvas>
+<script type="module">
+  import { STAGES, BUF, renderPetBuffer } from "../../js/ui/sprites.js";
+  import { ITEMS } from "../../js/game/items.js";
+
+  const zoom = Number(new URLSearchParams(location.search).get("zoom") || 3);
+  const STAGE_ORDER = ["egg", "baby", "teen", "adult"];
+  const ROWS = [
+    ["idle · happy", {}],
+    ["idle · okay", { mood: "okay" }],
+    ["blink", { blink: true }],
+    ["walk", { walk: { phase: 1.1 } }],
+    ["walk · mirrored", { flip: true, walk: { phase: 1.1 } }],
+    ["hat + scarf + balloon", { equipped: ["hat", "scarf", "balloon"] }],
+  ];
+
+  /** Content bounds — the buffer's pad exists for balloons, not for looking at. */
+  function bbox(canvas) {
+    const g = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    let x0 = canvas.width, y0 = canvas.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < canvas.height; y++) {
+      for (let x = 0; x < canvas.width; x++) {
+        if (g[(y * canvas.width + x) * 4 + 3] === 0) continue;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  // Render everything first so the sheet can be sized from real measurements.
+  const cells = ROWS.map(([label, opts]) =>
+    STAGE_ORDER.map((stage) => {
+      const buf = renderPetBuffer({
+        stage, flip: false, mood: "happy", blink: false, walk: null,
+        equipped: [], items: ITEMS, ...opts,
+      });
+      const b = bbox(buf.canvas) || { x: 0, y: 0, w: 1, h: 1 };
+      // Snapshot: renderPetBuffer hands back one shared scratch canvas.
+      const snap = document.createElement("canvas");
+      snap.width = b.w;
+      snap.height = b.h;
+      snap.getContext("2d").drawImage(buf.canvas, -b.x, -b.y);
+      const k = (STAGES[stage].scale * zoom) / BUF; // stage scale keeps sizes honest
+      return { img: snap, w: b.w * k, h: b.h * k, stage };
+    }));
+
+  const COL = Math.max(...cells.flat().map((c) => c.w)) + 26 * zoom;
+  const HEAD = 22;
+  const rowH = ROWS.map((_, r) => Math.max(...cells[r].map((c) => c.h)) + HEAD + 16);
+  const W = 30 + COL * STAGE_ORDER.length;
+  const H = 10 + rowH.reduce((a, b) => a + b, 0);
+
+  const cv = document.getElementById("sheet");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cv.style.width = W + "px";
+  cv.style.height = H + "px";
+  const ctx = cv.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.imageSmoothingEnabled = false;
+
+  // Left transparent on purpose: the sheet gets viewed and embedded against
+  // both light and dark grounds, and a baked-in white card fights the dark one.
+
+  let y = 10;
+  ROWS.forEach(([label], r) => {
+    ctx.imageSmoothingEnabled = true;
+    ctx.fillStyle = "#8b8598";
+    ctx.font = "600 11px system-ui, sans-serif";
+    ctx.fillText(label.toUpperCase(), 14, y + 13);
+    ctx.strokeStyle = "rgba(139,133,152,0.35)";
+    ctx.beginPath();
+    ctx.moveTo(14, y + 19.5);
+    ctx.lineTo(W - 14, y + 19.5);
+    ctx.stroke();
+    ctx.imageSmoothingEnabled = false;
+
+    const base = y + HEAD + Math.max(...cells[r].map((c) => c.h)); // stand them on one floor
+    cells[r].forEach((c, i) => {
+      const cx = 20 + COL * i + (COL - c.w) / 2;
+      ctx.drawImage(c.img, Math.round(cx), Math.round(base - c.h), Math.round(c.w), Math.round(c.h));
+    });
+    y += rowH[r];
+  });
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.fillStyle = "#8b8598";
+  ctx.font = "600 11px system-ui, sans-serif";
+  STAGE_ORDER.forEach((s, i) => {
+    ctx.fillText(s.toUpperCase(), 20 + COL * i + 4, H - 2);
+  });
+
+  // ?post=<origin> ships the sheet and the idle stage art to a local receiver —
+  // this is how design/assets/pet-*.png get re-exported from the live draw code
+  // (design/PROTOCOL.md). Off unless asked for; the page is otherwise inert.
+  const post = new URLSearchParams(location.search).get("post");
+  if (post) {
+    const send = (name, canvas) =>
+      new Promise((res) =>
+        canvas.toBlob((b) => fetch(`${post}/save?name=${name}`, { method: "POST", body: b }).then(res, res), "image/png"));
+    (async () => {
+      await send("sprite-sheet.png", cv);
+      for (const c of cells[0]) {
+        const s = document.createElement("canvas");
+        const k = 4; // asset art is exported at a fixed chunky zoom
+        s.width = c.img.width * k;
+        s.height = c.img.height * k;
+        const sx = s.getContext("2d");
+        sx.imageSmoothingEnabled = false;
+        sx.drawImage(c.img, 0, 0, s.width, s.height);
+        await send(`pet-${c.stage}.png`, s);
+      }
+      document.title = "posted";
+    })();
+  }
+</script>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>WordPet — Graphic Uploader</title>
+<style>
+  :root { --bg:#f2f7ee; --card:#fff; --ink:#3b3648; --soft:#7a748a; --line:#e3e0d8;
+          --mint:#8fd9a8; --mint-dark:#5cb87f; --bad:#e85d5d; --warn:#e0a020; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--ink);
+         font-family:"Apple SD Gothic Neo","Noto Sans KR",-apple-system,Arial,sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--soft); font-size:13px; margin:0 0 18px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  .cats { display:flex; gap:10px; flex-wrap:wrap; }
+  .cat { flex:1; min-width:180px; border:2px solid var(--line); border-radius:12px; padding:12px;
+         cursor:pointer; background:#fbfaf5; }
+  .cat.active { border-color:var(--mint-dark); background:#eafaf0; }
+  .cat b { display:block; font-size:14px; }
+  .cat span { font-size:11.5px; color:var(--soft); }
+  label { display:block; font-size:12px; font-weight:700; margin:8px 0 3px; }
+  input[type=text], select { font-family:inherit; font-size:14px; padding:7px 10px; border:2px solid var(--line);
+         border-radius:10px; background:#fbfaf5; width:100%; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:150px; }
+  .drop { border:3px dashed #bdb8ac; border-radius:14px; padding:34px; text-align:center; color:var(--soft);
+          font-size:14px; cursor:pointer; background:#fdfdf8; }
+  .drop.over { border-color:var(--mint-dark); background:#eafaf0; }
+  .panels { display:flex; gap:14px; flex-wrap:wrap; }
+  .panel { flex:1; min-width:300px; }
+  canvas.pix { image-rendering:pixelated; border:2px solid var(--line); border-radius:8px; background:
+    repeating-conic-gradient(#eee 0% 25%, #fff 0% 50%) 0 0/16px 16px; max-width:100%; }
+  .checks li { font-size:13px; margin:4px 0; list-style:none; }
+  .checks { padding-left:4px; margin:6px 0; }
+  .ok::before   { content:"✅ "; } .fail::before { content:"❌ "; } .warn::before { content:"⚠️ "; }
+  .btn { font-family:inherit; font-size:15px; font-weight:800; padding:11px 22px; border-radius:12px;
+         border:2px solid var(--ink); background:var(--mint); cursor:pointer; box-shadow:0 3px 0 var(--ink); }
+  .btn:disabled { opacity:.4; cursor:default; box-shadow:0 1px 0 var(--ink); }
+  .btn.minor { background:#fdf3d7; font-size:12px; padding:5px 10px; box-shadow:0 2px 0 var(--ink); }
+  .pal { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .chipc { display:inline-flex; align-items:center; gap:4px; font-size:11px; border:1px solid var(--line);
+           border-radius:6px; padding:2px 6px; background:#fbfaf5; }
+  .swb { width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.2); display:inline-block; }
+  .num { width:64px; }
+  .result { font-size:14px; font-weight:700; }
+  .hint { font-size:11.5px; color:var(--soft); }
+  #onpet-controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎨 WordPet Graphic Uploader</h1>
+  <p class="sub">Add a new graphic safely: it is checked against the game's boundaries and palette, labeled
+    completely, and dropped into <b>design/inbox/</b>. Then tell Claude “<b>sync the design</b>” to wire it
+    into the game and the master deck.</p>
+
+  <div class="card">
+    <h2>1 · What kind of graphic is this?</h2>
+    <div class="cats" id="cats">
+      <div class="cat" data-cat="accessory"><b>👒 Accessory</b><span>a wearable item (hat, scarf, held toy…)</span></div>
+      <div class="cat" data-cat="pet"><b>🐣 Pet stage</b><span>replacement look for one evolution stage</span></div>
+      <div class="cat" data-cat="scene-sky"><b>🌤 Scene sky</b><span>static backdrop above the horizon</span></div>
+      <div class="cat" data-cat="scene-belt"><b>🌱 Scene belt</b><span>the floor the pet roams (props baked in)</span></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="form-card">
+    <h2>2 · Details</h2>
+    <div class="row" id="f-accessory">
+      <div><label>Name (English)</label><input type="text" id="nameEn" placeholder="Wizard Hat" /></div>
+      <div><label>Name (한국어)</label><input type="text" id="nameKo" placeholder="마법사 모자" /></div>
+      <div><label>ID (auto)</label><input type="text" id="accId" placeholder="wizardhat" /></div>
+      <div><label>Worn at</label><select id="slot">
+        <option value="head">head</option><option value="face">face</option><option value="neck">neck</option>
+        <option value="body">body</option><option value="held">held</option></select></div>
+      <div><label>How it's earned</label><select id="source">
+        <option value="gacha:common">gacha · common</option><option value="gacha:rare">gacha · rare</option>
+        <option value="gacha:epic">gacha · epic</option><option value="milestone">milestone reward</option></select></div>
+      <div><label>Collection emoji</label><input type="text" id="emoji" placeholder="🧙" maxlength="4" /></div>
+    </div>
+    <div class="row hidden" id="f-pet">
+      <div><label>Evolution stage to replace</label><select id="stage">
+        <option value="egg">egg</option><option value="baby">baby</option>
+        <option value="teen">teen</option><option value="adult">adult</option></select></div>
+      <div style="flex:3"><p class="hint">Pet bodies are <b>generated</b> (lighting is computed so the sprite can be
+        mirrored). Your image is used as reference art: Claude re-tunes the generator to match it as closely as the
+        pipeline allows and shows you a before/after.</p></div>
+    </div>
+    <div class="row hidden" id="f-scene">
+      <div><label>Theme</label><select id="theme"></select></div>
+      <div class="hidden" id="f-newtheme-wrap"><label>New theme id</label><input type="text" id="newTheme" placeholder="bg-cave" /></div>
+      <div class="hidden" id="f-newtheme-more">
+        <div class="row">
+          <div><label>Name (English)</label><input type="text" id="themeNameEn" placeholder="Crystal Cave" /></div>
+          <div><label>Name (한국어)</label><input type="text" id="themeNameKo" placeholder="수정 동굴" /></div>
+          <div><label>Emoji</label><input type="text" id="themeEmoji" placeholder="🔮" maxlength="4" /></div>
+          <div><label>Rarity</label><select id="themeRarity">
+            <option value="rare">rare</option><option value="epic">epic</option></select></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="drop-card">
+    <h2>3 · Image</h2>
+    <div class="drop" id="drop">Drop a PNG here, or click to choose<br /><span class="hint" id="dims-hint"></span></div>
+    <input type="file" id="file" accept="image/png" class="hidden" />
+  </div>
+
+  <div class="card hidden" id="analysis-card">
+    <h2>4 · Checks &amp; preview</h2>
+    <div class="panels">
+      <div class="panel">
+        <div id="scale-wrap"><label>Pixel size detected <span class="hint">(pixels per art-pixel)</span></label>
+          <select id="scale" class="num"></select></div>
+        <div class="row" style="margin-top:6px">
+          <div><label>Original</label><canvas id="cv-orig" class="pix"></canvas></div>
+          <div id="quant-wrap"><label>Snapped to game palette</label><canvas id="cv-quant" class="pix"></canvas></div>
+        </div>
+        <div id="pal-wrap"><label>Colors used</label><div class="pal" id="pal"></div>
+          <div id="offpal" class="hidden"><label style="color:var(--warn)">Colors outside the game palette</label>
+            <div class="pal" id="offpal-list"></div>
+            <label style="font-weight:400;font-size:12px"><input type="checkbox" id="allow-new" />
+              keep these as <b>new colors</b> (Claude adds them to the palette on sync — otherwise they snap
+              to the nearest game color)</label></div>
+        </div>
+      </div>
+      <div class="panel hidden" id="onpet-panel">
+        <label>Preview on the pet <span class="hint">— rendered by the game's own draw code</span></label>
+        <div id="onpet-controls">
+          <select id="pv-stage" class="num"><option value="adult">adult</option><option value="teen">teen</option>
+            <option value="baby">baby</option></select>
+          nudge <button class="btn minor" id="nx-">←</button><button class="btn minor" id="nx+">→</button>
+          <button class="btn minor" id="ny-">↑</button><button class="btn minor" id="ny+">↓</button>
+          <span class="hint" id="nudge-val">dx 0 · dy 0</span>
+        </div>
+        <canvas id="cv-pet" class="pix"></canvas>
+      </div>
+      <div class="panel">
+        <label>Checklist</label>
+        <ul class="checks" id="checks"></ul>
+        <button class="btn" id="submit" disabled>Add to inbox</button>
+        <p class="result" id="result"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { PALETTE, STAGES, BUF, ACCESSORIES, drawMap, renderPetBuffer, stageSize }
+  from "../../js/ui/sprites.js";
+import { ITEMS } from "../../js/game/items.js";
+
+const ACC_ZOOM = 2;              // matches sprites.js: accessory px -> map px
+const ACC_MAX = 12;              // accessory art may be at most 12x12 art-pixels
+const SCENE_DIMS = { "scene-sky": [320, 292], "scene-belt": [320, 401] };
+const SNAP_DIST = 40;            // rgb distance beyond which a color is "new"
+
+const $ = (id) => document.getElementById(id);
+const state = { cat: null, img: null, name: "", scale: 1, rows: null, offPal: [],
+                dx: 0, dy: 0, inboxIds: [], busy: false };
+
+const KNOWN_THEMES = Object.keys(ITEMS).filter((k) => ITEMS[k].slot === "background");
+const themeSel = $("theme");
+for (const t of [null, ...KNOWN_THEMES]) {
+  const o = document.createElement("option");
+  o.value = t ?? "bg-meadow";
+  o.textContent = t ?? "bg-meadow (default)";
+  themeSel.appendChild(o);
+}
+const newOpt = document.createElement("option");
+newOpt.value = "__new";
+newOpt.textContent = "＋ new theme…";
+themeSel.appendChild(newOpt);
+
+fetch("/api/inbox").then((r) => r.json()).then((d) => {
+  state.inboxIds = (d.items || []).map((i) => i.id).filter(Boolean);
+}).catch(() => {});
+
+// ---------- helpers ----------
+
+const paletteRgb = Object.entries(PALETTE).map(([k, hex]) => {
+  const n = parseInt(hex.slice(1), 16);
+  return { k, hex, r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 };
+});
+function nearest(r, g, b) {
+  let best = null, bd = 1e9;
+  for (const p of paletteRgb) {
+    const d = (p.r - r) ** 2 + (p.g - g) ** 2 + (p.b - b) ** 2;
+    if (d < bd) { bd = d; best = p; }
+  }
+  return { ...best, dist: Math.sqrt(bd) };
+}
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 20);
+const idOk = (s) => /^[a-z][a-z0-9-]{1,19}$/.test(s);
+function knownIds() {
+  return new Set([...Object.keys(ITEMS), ...Object.keys(ACCESSORIES), ...state.inboxIds]);
+}
+
+function imageData(img) {
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext("2d");
+  x.drawImage(img, 0, 0);
+  return x.getImageData(0, 0, c.width, c.height);
+}
+
+function detectScale(d) {
+  const { width: w, height: h, data } = d;
+  outer:
+  for (const s of [16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2]) {
+    if (w % s || h % s) continue;
+    let bad = 0, cells = 0;
+    for (let cy = 0; cy < h / s; cy++) for (let cx = 0; cx < w / s; cx++) {
+      cells++;
+      const px = (xx, yy) => {
+        const i = ((cy * s + yy) * w + cx * s + xx) * 4;
+        return [data[i], data[i + 1], data[i + 2], data[i + 3]];
+      };
+      const c0 = px(1, 1), pts = [px(s - 2, 1), px(1, s - 2), px(s - 2, s - 2), px(s >> 1, s >> 1)];
+      for (const p of pts) {
+        if (Math.abs(p[0] - c0[0]) + Math.abs(p[1] - c0[1]) + Math.abs(p[2] - c0[2]) + Math.abs(p[3] - c0[3]) > 32) { bad++; break; }
+      }
+      if (bad / cells > 0.03 && cells > 40) continue outer;
+    }
+    if (bad / cells <= 0.03) return s;
+  }
+  return 1;
+}
+
+function quantize(d, s, snap) {
+  const w = d.width / s, h = d.height / s, rows = [], off = new Map();
+  for (let y = 0; y < h; y++) {
+    let row = "";
+    for (let x = 0; x < w; x++) {
+      const i = ((y * s + (s >> 1)) * d.width + x * s + (s >> 1)) * 4;
+      const [r, g, b, a] = [d.data[i], d.data[i + 1], d.data[i + 2], d.data[i + 3]];
+      if (a < 128) { row += "."; continue; }
+      const n = nearest(r, g, b);
+      if (n.dist > SNAP_DIST) {
+        const hex = "#" + ((r << 16 | g << 8 | b) | 0x1000000).toString(16).slice(1);
+        off.set(hex, (off.get(hex) || 0) + 1);
+        row += snap ? n.k : "?";
+      } else row += n.k;
+    }
+    rows.push(row);
+  }
+  // trim transparent border
+  let top = 0, bot = rows.length, left = Infinity, right = 0;
+  while (top < bot && !rows[top].replace(/\./g, "")) top++;
+  while (bot > top && !rows[bot - 1].replace(/\./g, "")) bot--;
+  for (let y = top; y < bot; y++) {
+    const f = rows[y].search(/[^.]/), l = rows[y].replace(/\.+$/, "").length;
+    if (f >= 0) { left = Math.min(left, f); right = Math.max(right, l); }
+  }
+  if (left === Infinity) { left = 0; right = 0; }
+  return { rows: rows.slice(top, bot).map((r) => r.slice(left, right)),
+           offPal: [...off.entries()].map(([hex, count]) => ({ hex, count })) };
+}
+
+function drawRows(canvas, rows, zoom) {
+  const w = rows[0]?.length || 1, h = rows.length || 1;
+  canvas.width = w * zoom; canvas.height = h * zoom;
+  canvas.style.width = Math.min(280, w * zoom) + "px";
+  const x = canvas.getContext("2d");
+  x.imageSmoothingEnabled = false;
+  drawMap(x, rows, 0, 0, zoom);
+}
+
+function drawImageTo(canvas, img, maxW) {
+  const sc = Math.min(1, maxW / img.naturalWidth);
+  canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+  canvas.style.width = Math.round(img.naturalWidth * Math.max(sc, Math.min(6, 120 / img.naturalWidth))) + "px";
+  const x = canvas.getContext("2d");
+  x.imageSmoothingEnabled = false;
+  x.drawImage(img, 0, 0);
+}
+
+function drawOnPet() {
+  if (state.cat !== "accessory" || !state.rows) return;
+  const stage = $("pv-stage").value;
+  const buf = renderPetBuffer({ stage, flip: false, mood: "happy", blink: false,
+                                walk: null, equipped: [], items: {} });
+  const size = stageSize(stage);
+  const ox = (buf.canvas.width - size.w * BUF) / 2;
+  const oy = buf.footY - size.h * BUF;
+  const anchor = STAGES[stage].anchors[$("slot").value];
+  const Z = 3;
+  const cv = $("cv-pet");
+  cv.width = buf.canvas.width * Z; cv.height = buf.canvas.height * Z;
+  cv.style.width = Math.min(340, cv.width) + "px";
+  const x = cv.getContext("2d");
+  x.imageSmoothingEnabled = false;
+  x.drawImage(buf.canvas, 0, 0, cv.width, cv.height);
+  if (anchor) {
+    const accW = state.rows[0].length * ACC_ZOOM;
+    const ax = Math.round(ox + (anchor[0] - accW / 2 + state.dx * ACC_ZOOM) * BUF);
+    const ay = Math.round(oy + (anchor[1] + state.dy * ACC_ZOOM) * BUF);
+    drawMap(x, state.rows, ax * Z, ay * Z, BUF * ACC_ZOOM * Z);
+  }
+  $("nudge-val").textContent = `dx ${state.dx} · dy ${state.dy}`;
+}
+
+// ---------- validation ----------
+
+function checks() {
+  const out = [];
+  const add = (ok, msg, warn) => out.push({ ok, msg, warn });
+  const cat = state.cat;
+  if (cat === "accessory") {
+    const id = $("accId").value.trim();
+    add(idOk(id), `id "${id || "…"}" is lowercase letters/numbers/dashes`);
+    add(id && !knownIds().has(id), `id is not already used by the game or a pending upload`);
+    add($("nameEn").value.trim().length > 0, "English name filled in");
+    add($("nameKo").value.trim().length > 0, "Korean name filled in");
+    add([...$("emoji").value.trim()].length >= 1, "collection emoji filled in");
+    if (state.rows) {
+      const w = state.rows[0]?.length || 0, h = state.rows.length;
+      add(w >= 2 && h >= 2, `art is at least 2×2 pixels (got ${w}×${h})`);
+      add(w <= ACC_MAX && h <= ACC_MAX, `art fits the accessory boundary ${ACC_MAX}×${ACC_MAX} (got ${w}×${h})`);
+      if (state.offPal.length) {
+        add(true, $("allow-new").checked
+          ? `${state.offPal.length} new color(s) will be added to the game palette`
+          : `${state.offPal.length} color(s) snapped to the nearest game color`, true);
+      }
+    } else add(false, "image loaded");
+  } else if (cat === "pet") {
+    const g = stageSize($("stage").value);
+    if (state.rows) {
+      const w = state.rows[0]?.length || 0, h = state.rows.length;
+      add(w === g.w && h === g.h, `art grid matches the ${$("stage").value} stage exactly ${g.w}×${g.h} (got ${w}×${h})`);
+      if (state.offPal.length) add(true, `${state.offPal.length} off-palette color(s) will snap on sync`, true);
+    } else add(false, "image loaded");
+    add(true, "used as reference — Claude re-tunes the sprite generator to match", true);
+  } else if (cat === "scene-sky" || cat === "scene-belt") {
+    const t = themeSel.value === "__new" ? $("newTheme").value.trim() : themeSel.value;
+    if (themeSel.value === "__new") {
+      add(/^bg-[a-z][a-z0-9-]{1,15}$/.test(t), `new theme id "${t || "…"}" looks like bg-something`);
+      add(!knownIds().has(t), "theme id is not already used");
+      add($("themeNameEn").value.trim().length > 0, "English theme name filled in");
+      add($("themeNameKo").value.trim().length > 0, "Korean theme name filled in");
+      add([...$("themeEmoji").value.trim()].length >= 1, "theme emoji filled in");
+    }
+    const want = SCENE_DIMS[cat];
+    if (state.img) {
+      add(state.img.naturalWidth === want[0] && state.img.naturalHeight === want[1],
+          `image is exactly ${want[0]}×${want[1]} px (got ${state.img.naturalWidth}×${state.img.naturalHeight})`);
+    } else add(false, `image loaded (${want[0]}×${want[1]} px)`);
+    add(true, "used as reference — Claude repaints the scene painter to match", true);
+  }
+  return out;
+}
+
+function renderChecks() {
+  const list = checks();
+  const ul = $("checks");
+  ul.innerHTML = "";
+  let allOk = true;
+  for (const c of list) {
+    const li = document.createElement("li");
+    li.className = c.warn ? "warn" : c.ok ? "ok" : "fail";
+    li.textContent = c.msg;
+    if (!c.ok && !c.warn) allOk = false;
+    ul.appendChild(li);
+  }
+  $("submit").disabled = !allOk || !state.img || state.busy;
+  return allOk;
+}
+
+// ---------- flow ----------
+
+function analyze() {
+  if (!state.img) return;
+  const cat = state.cat;
+  drawImageTo($("cv-orig"), state.img, 280);
+  const pixelKinds = cat === "accessory" || cat === "pet";
+  $("scale-wrap").classList.toggle("hidden", !pixelKinds);
+  $("quant-wrap").classList.toggle("hidden", !pixelKinds);
+  $("pal-wrap").classList.toggle("hidden", !pixelKinds);
+  $("onpet-panel").classList.toggle("hidden", cat !== "accessory");
+  if (pixelKinds) {
+    const d = imageData(state.img);
+    if (!state.scaleLocked) {
+      state.scale = detectScale(d);
+      const sel = $("scale");
+      sel.innerHTML = "";
+      for (let s = 1; s <= 16; s++) {
+        if (d.width % s || d.height % s) continue;
+        const o = document.createElement("option");
+        o.value = s; o.textContent = `${s}×`;
+        if (s === state.scale) o.selected = true;
+        sel.appendChild(o);
+      }
+    }
+    const q = quantize(d, state.scale, !$("allow-new").checked);
+    state.rows = q.rows;
+    state.offPal = q.offPal;
+    drawRows($("cv-quant"), state.rows.length ? state.rows : ["."], Math.max(6, Math.min(16, 240 / (state.rows[0]?.length || 1))));
+    const used = new Map();
+    for (const r of state.rows) for (const ch of r) if (ch !== "." && ch !== "?") used.set(ch, (used.get(ch) || 0) + 1);
+    $("pal").innerHTML = [...used.entries()].map(([k, n]) =>
+      `<span class="chipc"><span class="swb" style="background:${PALETTE[k]}"></span>${k}·${n}</span>`).join("");
+    $("offpal").classList.toggle("hidden", !state.offPal.length);
+    $("offpal-list").innerHTML = state.offPal.map((o) =>
+      `<span class="chipc"><span class="swb" style="background:${o.hex}"></span>${o.hex}·${o.count}</span>`).join("");
+    drawOnPet();
+  } else {
+    state.rows = null; state.offPal = [];
+  }
+  renderChecks();
+}
+
+function loadDataURL(url, filename) {
+  const img = new Image();
+  img.onload = () => {
+    state.img = img;
+    state.name = filename || "upload.png";
+    state.scaleLocked = false;
+    $("analysis-card").classList.remove("hidden");
+    $("result").textContent = "";
+    analyze();
+  };
+  img.src = url;
+  state.dataURL = url;
+}
+
+$("cats").addEventListener("click", (e) => {
+  const el = e.target.closest(".cat");
+  if (!el) return;
+  state.cat = el.dataset.cat;
+  for (const c of document.querySelectorAll(".cat")) c.classList.toggle("active", c === el);
+  $("form-card").classList.remove("hidden");
+  $("drop-card").classList.remove("hidden");
+  $("f-accessory").classList.toggle("hidden", state.cat !== "accessory");
+  $("f-pet").classList.toggle("hidden", state.cat !== "pet");
+  $("f-scene").classList.toggle("hidden", !state.cat.startsWith("scene"));
+  const want = SCENE_DIMS[state.cat];
+  $("dims-hint").textContent = want ? `must be exactly ${want[0]}×${want[1]} px`
+    : state.cat === "accessory" ? `pixel art, up to ${ACC_MAX}×${ACC_MAX} art-pixels (any zoom — it's detected)`
+    : `pixel art matching the stage grid exactly (any zoom)`;
+  analyze(); renderChecks();
+});
+
+for (const id of ["nameEn", "nameKo", "accId", "emoji", "newTheme", "themeNameEn", "themeNameKo", "themeEmoji"]) {
+  $(id).addEventListener("input", () => {
+    if (id === "nameEn" && !$("accId").dataset.touched) $("accId").value = slug($("nameEn").value);
+    if (id === "accId") $("accId").dataset.touched = "1";
+    renderChecks();
+  });
+}
+for (const id of ["slot", "source", "stage", "themeRarity", "pv-stage"]) {
+  $(id).addEventListener("change", () => { drawOnPet(); renderChecks(); });
+}
+themeSel.addEventListener("change", () => {
+  const isNew = themeSel.value === "__new";
+  $("f-newtheme-wrap").classList.toggle("hidden", !isNew);
+  $("f-newtheme-more").classList.toggle("hidden", !isNew);
+  renderChecks();
+});
+$("scale").addEventListener("change", () => { state.scale = +$("scale").value; state.scaleLocked = true; analyze(); });
+$("allow-new").addEventListener("change", analyze);
+for (const [id, k, v] of [["nx-", "dx", -1], ["nx+", "dx", 1], ["ny-", "dy", -1], ["ny+", "dy", 1]]) {
+  $(id).addEventListener("click", () => { state[k] += v; drawOnPet(); });
+}
+
+const drop = $("drop");
+drop.addEventListener("click", () => $("file").click());
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => {
+  e.preventDefault(); drop.classList.remove("over");
+  const f = e.dataTransfer.files[0];
+  if (f) readFile(f);
+});
+$("file").addEventListener("change", (e) => { if (e.target.files[0]) readFile(e.target.files[0]); });
+function readFile(f) {
+  if (f.type !== "image/png") { $("result").textContent = "PNG files only."; return; }
+  if (f.size > 2 * 1024 * 1024) { $("result").textContent = "File too large (max 2 MB)."; return; }
+  const r = new FileReader();
+  r.onload = () => loadDataURL(r.result, f.name);
+  r.readAsDataURL(f);
+}
+
+$("submit").addEventListener("click", async () => {
+  if (!renderChecks()) return;
+  state.busy = true; $("submit").disabled = true;
+  const cat = state.cat;
+  let name, sidecar;
+  const base = { version: 1, source: "uploader", createdAt: new Date().toISOString(),
+                 originalFile: state.name, checks: checks().map((c) => c.msg) };
+  if (cat === "accessory") {
+    const id = $("accId").value.trim();
+    name = "acc-" + id;
+    const [src, rarity] = $("source").value.split(":");
+    sidecar = { ...base, kind: "accessory", id, map: state.rows, dx: state.dx, dy: state.dy,
+      pxScale: state.scale, allowNewColors: $("allow-new").checked, newColors: state.offPal,
+      meta: { slot: $("slot").value, source: src, rarity: rarity || null,
+              nameEn: $("nameEn").value.trim(), nameKo: $("nameKo").value.trim(),
+              emoji: $("emoji").value.trim() },
+      binds: { items: "js/game/items.js#ITEMS", art: "js/ui/sprites.js#ACCESSORIES",
+               i18n: "js/core/i18n.js#item." + id, deck: "LIB-ACCESSORIES + LAYOUT-COLLECTION/GACHA" } };
+  } else if (cat === "pet") {
+    const stage = $("stage").value;
+    name = "pet-" + stage + "-ref";
+    sidecar = { ...base, kind: "pet-reference", stage, id: name, map: state.rows, pxScale: state.scale,
+      newColors: state.offPal,
+      binds: { generator: "design/tools/gen_pet_sprites.py", sync: "design/tools/sync_sprites.py",
+               deck: "LIB-PETS pet:" + stage } };
+  } else {
+    const theme = themeSel.value === "__new" ? $("newTheme").value.trim() : themeSel.value;
+    const part = cat === "scene-sky" ? "sky" : "belt";
+    name = "scene-" + theme.replace(/^bg-/, "") + "-" + part + "-ref";
+    sidecar = { ...base, kind: "scene-reference", theme, part, id: name,
+      newTheme: themeSel.value === "__new" ? { nameEn: $("themeNameEn").value.trim(),
+        nameKo: $("themeNameKo").value.trim(), emoji: $("themeEmoji").value.trim(),
+        rarity: $("themeRarity").value } : null,
+      binds: { painters: "js/ui/petview.js#" + (part === "sky" ? "drawBackdrop" : "drawFloor/PROPS"),
+               deck: "LIB-SCENE-* scene:" + theme + "." + part } };
+  }
+  let res = await fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, png: state.dataURL, sidecar }) });
+  if (res.status === 409 && confirm("An upload with this name already exists in the inbox. Replace it?")) {
+    res = await fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, png: state.dataURL, sidecar, overwrite: true }) });
+  }
+  const out = await res.json();
+  state.busy = false;
+  if (out.ok) {
+    state.inboxIds.push(sidecar.id);
+    $("result").textContent = `✅ Saved to design/inbox/ (${out.written.join(", ")}). ` +
+      `Now tell Claude: “sync the design”.`;
+  } else {
+    $("result").textContent = `❌ ${out.error}`;
+    $("submit").disabled = false;
+  }
+  renderChecks();
+});
+
+// test hook (used by Claude when verifying this page; harmless in normal use)
+window.__test = { state, loadDataURL, analyze, renderChecks,
+  click: (sel) => document.querySelector(sel).click(),
+  set: (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input")); } };
+</script>
+</body>
+</html>

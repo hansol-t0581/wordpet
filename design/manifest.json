@@ -1,0 +1,2960 @@
+{
+ "convention": "canvas 1600x900 (16:9); LAYOUT-* slides carry a centred 390x844 stage frame at (605, 28) — inside it 1 pt = 1 game px and the extractor reports stage-relative coordinates; shape names are sync keys",
+ "pptx": "MASTER-DESIGN.pptx",
+ "shapes": {
+  "color:bg": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 40.0,
+    "y": 130.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "F2F7EE"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--bg"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:card": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 208.0,
+    "y": 130.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--card"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:ink": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 376.0,
+    "y": 130.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "3B3648"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--ink"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:ink-soft": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 544.0,
+    "y": 130.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "7A748A"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--ink-soft"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:line": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 40.0,
+    "y": 204.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "E3E0D8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--line"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:mint": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 208.0,
+    "y": 204.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--mint"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:mint-dark": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 376.0,
+    "y": 204.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "5CB87F"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--mint-dark"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:sky": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 544.0,
+    "y": 204.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "AEE3F5"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--sky"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:sun": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 40.0,
+    "y": 278.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "F7D154"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--sun"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:coral": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 208.0,
+    "y": 278.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "F2777A"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--coral"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:pink": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 376.0,
+    "y": 278.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "F7A8B8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--pink"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "color:blue": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 544.0,
+    "y": 278.0,
+    "w": 46.0,
+    "h": 34.0,
+    "fill": "5D9BE8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "cssVar": "--blue"
+   },
+   "sync": "fill → CSS variable value"
+  },
+  "petcolor:K": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 760.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "3B3648"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "K"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:m": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 898.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "FFFDF5"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "m"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:H": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1036.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "F7F1E0"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "H"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:G": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1174.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E9DCC0"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "G"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:g": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1312.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "C8B899"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "g"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:d": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1450.0,
+    "y": 130.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "9B8B73"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "d"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:W": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 760.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "FDFDF6"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "W"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:w": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 898.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E8E4D8"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "w"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:v": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1036.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "D3CEC0"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "v"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:L": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1174.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "5CB85C"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "L"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:l": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1312.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "7ED07E"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "l"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:P": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1450.0,
+    "y": 196.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "F7A8B8"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "P"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:p": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 760.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E98CA0"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "p"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:R": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 898.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E85D5D"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "R"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:r": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1036.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "C74848"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "r"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:Y": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1174.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "F7D154"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "Y"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:y": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1312.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E0B73E"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "y"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:B": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1450.0,
+    "y": 262.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "5D9BE8"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "B"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:b": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 760.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "4A7FC4"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "b"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:O": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 898.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "F0A35E"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "O"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:o": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1036.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "D18944"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "o"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:N": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1174.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "8A6D4F"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "N"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:D": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1312.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "2A2633"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "D"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:S": {
+   "slide": "TOKENS",
+   "baseline": {
+    "x": 1450.0,
+    "y": 328.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "C9C2B8"
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "S"
+   },
+   "sync": "fill → PALETTE entry"
+  },
+  "petcolor:V": {
+   "slide": "TOKENS",
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "V"
+   },
+   "sync": "fill → PALETTE entry",
+   "baseline": {
+    "x": 760.0,
+    "y": 394.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "E7E1F2"
+   }
+  },
+  "petcolor:U": {
+   "slide": "TOKENS",
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "U"
+   },
+   "sync": "fill → PALETTE entry",
+   "baseline": {
+    "x": 898.0,
+    "y": 394.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "C9BEDD"
+   }
+  },
+  "petcolor:u": {
+   "slide": "TOKENS",
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "u"
+   },
+   "sync": "fill → PALETTE entry",
+   "baseline": {
+    "x": 1036.0,
+    "y": 394.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "A294BD"
+   }
+  },
+  "petcolor:E": {
+   "slide": "TOKENS",
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "E"
+   },
+   "sync": "fill → PALETTE entry",
+   "baseline": {
+    "x": 1174.0,
+    "y": 394.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "A8896A"
+   }
+  },
+  "petcolor:n": {
+   "slide": "TOKENS",
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "paletteKey": "n"
+   },
+   "sync": "fill → PALETTE entry",
+   "baseline": {
+    "x": 1312.0,
+    "y": 394.0,
+    "w": 36.0,
+    "h": 28.0,
+    "fill": "634D38"
+   }
+  },
+  "acc:hat": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 450.8,
+    "y": 188.6,
+    "w": 106.4,
+    "h": 60.8,
+    "imageCrc": 2089432880
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.hat"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:crown": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 66.8,
+    "y": 187.1,
+    "w": 106.4,
+    "h": 63.8,
+    "imageCrc": 1331687013
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.crown"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:ribbon": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 258.8,
+    "y": 187.1,
+    "w": 106.4,
+    "h": 63.8,
+    "imageCrc": 1305540430
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.ribbon"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:strawhat": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 642.8,
+    "y": 201.3,
+    "w": 106.4,
+    "h": 35.5,
+    "imageCrc": 2297949787
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.strawhat"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:flower": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 834.8,
+    "y": 165.8,
+    "w": 106.4,
+    "h": 106.4,
+    "imageCrc": 2749052656
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.flower"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:glasses": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1218.8,
+    "y": 196.2,
+    "w": 106.4,
+    "h": 45.6,
+    "imageCrc": 290030575
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.glasses"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:sunglasses": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1410.8,
+    "y": 196.2,
+    "w": 106.4,
+    "h": 45.6,
+    "imageCrc": 384499820
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.sunglasses"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:scarf": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1026.8,
+    "y": 188.6,
+    "w": 106.4,
+    "h": 60.8,
+    "imageCrc": 3896572911
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.scarf"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:nametag": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 66.8,
+    "y": 465.8,
+    "w": 106.4,
+    "h": 106.4,
+    "imageCrc": 2700621675
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.nametag"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:bowtie": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 258.8,
+    "y": 465.8,
+    "w": 106.4,
+    "h": 106.4,
+    "imageCrc": 207536056
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.bowtie"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:goldmedal": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 464.1,
+    "y": 465.8,
+    "w": 79.8,
+    "h": 106.4,
+    "imageCrc": 2784142162
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.goldmedal"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:backpack": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 653.4,
+    "y": 465.8,
+    "w": 85.1,
+    "h": 106.4,
+    "imageCrc": 1196455954
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.backpack"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:cape": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 845.4,
+    "y": 465.8,
+    "w": 85.1,
+    "h": 106.4,
+    "imageCrc": 905629103
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.cape"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:pencil": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1053.4,
+    "y": 465.8,
+    "w": 53.2,
+    "h": 106.4,
+    "imageCrc": 3297558383
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.pencil"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:clover": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1232.1,
+    "y": 465.8,
+    "w": 79.8,
+    "h": 106.4,
+    "imageCrc": 322854273
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.clover"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "acc:balloon": {
+   "slide": "LIB-ACCESSORIES",
+   "baseline": {
+    "x": 1430.8,
+    "y": 465.8,
+    "w": 66.5,
+    "h": 106.4,
+    "imageCrc": 20167186
+   },
+   "binds": {
+    "file": "js/ui/sprites.js",
+    "map": "ACCESSORIES.balloon"
+   },
+   "sync": "picture → pixel map (Claude redraws)"
+  },
+  "home:pet-stage": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 390.0,
+    "h": 844.0,
+    "imageCrc": 715749796
+   },
+   "binds": {
+    "file": "js/ui/screens/home.js",
+    "selector": "#pet-canvas"
+   },
+   "sync": "reference picture (scene painted at runtime; pet wanders)"
+  },
+  "home:pet-name": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 12.0,
+    "y": 14.0,
+    "w": 81.1,
+    "h": 23.0,
+    "text": "Mochi"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".pet-name"
+   },
+   "sync": "position/font"
+  },
+  "home:level-chip": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 71.1,
+    "y": 12.5,
+    "w": 89.2,
+    "h": 26.0,
+    "text": "Adult Lv.10",
+    "fill": "EAFAF0"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".level-chip"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:coin-chip": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 256.0,
+    "y": 10.0,
+    "w": 57.6,
+    "h": 31.0,
+    "text": "🪙 87",
+    "fill": "FDF6DC"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".coin-chip"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:streak-chip": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 319.6,
+    "y": 10.0,
+    "w": 58.4,
+    "h": 31.0,
+    "text": "🔥 6d",
+    "fill": "FFF4E0"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".streak-chip"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:status-card": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 12.0,
+    "y": 49.0,
+    "w": 366.0,
+    "h": 37.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".home-hud .status-card"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:meter-label": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 26.0,
+    "y": 59.0,
+    "w": 48.0,
+    "h": 17.0,
+    "text": "Lv 10"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".meter-label"
+   },
+   "sync": "position/font"
+  },
+  "home:xp-meter": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 74.0,
+    "y": 60.5,
+    "w": 218.0,
+    "h": 14.0,
+    "fill": "EEECE4"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".meter.xp-meter"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:xp-fill": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 76.0,
+    "y": 62.5,
+    "w": 154.1,
+    "h": 10.0,
+    "fill": "F5BE5A"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".xp-fill"
+   },
+   "sync": "fill colors (width is runtime XP)"
+  },
+  "home:xp-text": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 302.0,
+    "y": 60.0,
+    "w": 62.0,
+    "h": 15.0,
+    "text": "MAX"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".meter-value"
+   },
+   "sync": "position/font"
+  },
+  "home:study-fab": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 316.0,
+    "y": 696.0,
+    "w": 60.0,
+    "h": 60.0,
+    "text": "📚",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".fab"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:due-badge": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 356.0,
+    "y": 690.0,
+    "w": 24.0,
+    "h": 24.0,
+    "text": "5",
+    "fill": "F2777A"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".badge"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:nav-bar": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 0.0,
+    "y": 777.0,
+    "w": 390.0,
+    "h": 67.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": "#nav"
+   },
+   "sync": "position/size/colors"
+  },
+  "home:nav-home": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 8.0,
+    "y": 785.0,
+    "w": 90.5,
+    "h": 53.0,
+    "text": "🏠\nHome",
+    "fill": "EAFAF0"
+   },
+   "binds": {
+    "file": "js/ui/app.js",
+    "nav": "home",
+    "css": ".nav-btn"
+   },
+   "sync": "icon/label text; active tint via color:*"
+  },
+  "home:nav-collection": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 102.5,
+    "y": 785.0,
+    "w": 90.5,
+    "h": 53.0,
+    "text": "👒\nCollection"
+   },
+   "binds": {
+    "file": "js/ui/app.js",
+    "nav": "collection",
+    "css": ".nav-btn"
+   },
+   "sync": "icon/label text; active tint via color:*"
+  },
+  "home:nav-gacha": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 197.0,
+    "y": 785.0,
+    "w": 90.5,
+    "h": 53.0,
+    "text": "🎰\nGacha"
+   },
+   "binds": {
+    "file": "js/ui/app.js",
+    "nav": "gacha",
+    "css": ".nav-btn"
+   },
+   "sync": "icon/label text; active tint via color:*"
+  },
+  "home:nav-settings": {
+   "slide": "LAYOUT-HOME",
+   "baseline": {
+    "x": 291.5,
+    "y": 785.0,
+    "w": 90.5,
+    "h": 53.0,
+    "text": "⚙️\nSettings"
+   },
+   "binds": {
+    "file": "js/ui/app.js",
+    "nav": "settings",
+    "css": ".nav-btn"
+   },
+   "sync": "icon/label text; active tint via color:*"
+  },
+  "review:quit-btn": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 12.0,
+    "w": 38.0,
+    "h": 38.0,
+    "text": "✕",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".icon-btn"
+   },
+   "sync": "position/size/colors"
+  },
+  "review:progress-track": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 62.0,
+    "y": 24.0,
+    "w": 270.0,
+    "h": 14.0,
+    "fill": "EEECE4"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".progress-track"
+   },
+   "sync": "position/size/colors"
+  },
+  "review:progress-fill": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 64.0,
+    "y": 26.0,
+    "w": 106.4,
+    "h": 10.0,
+    "fill": "7CCB93"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".progress-fill"
+   },
+   "sync": "fill colors (width is runtime)"
+  },
+  "review:progress-text": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 336.0,
+    "y": 23.0,
+    "w": 42.0,
+    "h": 16.0,
+    "text": "2/12"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".progress-text"
+   },
+   "sync": "font"
+  },
+  "review:q-instruction": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 20.0,
+    "y": 84.0,
+    "w": 350.0,
+    "h": 16.0,
+    "text": "Choose the right meaning"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".q-instruction"
+   },
+   "sync": "font/position"
+  },
+  "review:q-word": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 20.0,
+    "y": 110.0,
+    "w": 350.0,
+    "h": 54.0,
+    "text": "library"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".q-word"
+   },
+   "sync": "font/position"
+  },
+  "review:q-pos": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 20.0,
+    "y": 164.0,
+    "w": 350.0,
+    "h": 15.0,
+    "text": "noun"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".q-pos"
+   },
+   "sync": "font/position"
+  },
+  "review:option-1": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 197.0,
+    "w": 176.0,
+    "h": 62.0,
+    "text": "도서관",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".option-btn"
+   },
+   "sync": "size/colors (grid gap from positions)"
+  },
+  "review:option-2": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 200.0,
+    "y": 197.0,
+    "w": 176.0,
+    "h": 62.0,
+    "text": "학교",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".option-btn"
+   },
+   "sync": "size/colors (grid gap from positions)"
+  },
+  "review:option-3": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 269.0,
+    "w": 176.0,
+    "h": 62.0,
+    "text": "입쁘",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".option-btn"
+   },
+   "sync": "size/colors (grid gap from positions)"
+  },
+  "review:option-4": {
+   "slide": "LAYOUT-REVIEW-QUESTION",
+   "baseline": {
+    "x": 200.0,
+    "y": 269.0,
+    "w": 176.0,
+    "h": 62.0,
+    "text": "공원",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".option-btn"
+   },
+   "sync": "size/colors (grid gap from positions)"
+  },
+  "reviewIntro:quit-btn": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 14.0,
+    "y": 12.0,
+    "w": 38.0,
+    "h": 38.0,
+    "text": "✕",
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".icon-btn"
+   },
+   "sync": "position/size/colors"
+  },
+  "reviewIntro:progress-track": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 62.0,
+    "y": 24.0,
+    "w": 270.0,
+    "h": 14.0,
+    "fill": "EEECE4"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".progress-track"
+   },
+   "sync": "position/size/colors"
+  },
+  "reviewIntro:card": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 14.0,
+    "y": 78.0,
+    "w": 362.0,
+    "h": 338.5,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-card"
+   },
+   "sync": "position/size/colors"
+  },
+  "reviewIntro:intro-tag": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 24.0,
+    "y": 102.0,
+    "w": 342.0,
+    "h": 29.0,
+    "text": "NEW WORD"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-tag"
+   },
+   "sync": "font"
+  },
+  "reviewIntro:intro-en": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 24.0,
+    "y": 133.0,
+    "w": 342.0,
+    "h": 59.0,
+    "text": "library"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-en"
+   },
+   "sync": "font"
+  },
+  "reviewIntro:intro-pos": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 24.0,
+    "y": 194.0,
+    "w": 342.0,
+    "h": 23.0,
+    "text": "noun"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-pos"
+   },
+   "sync": "font"
+  },
+  "reviewIntro:intro-kr": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 24.0,
+    "y": 219.0,
+    "w": 342.0,
+    "h": 37.0,
+    "text": "도서관"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-kr"
+   },
+   "sync": "font"
+  },
+  "reviewIntro:example": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 32.0,
+    "y": 258.0,
+    "w": 326.0,
+    "h": 66.5,
+    "text": "“I read books at the library.”\n나는 도서관에서 책을 읽어요.",
+    "fill": "F6F9F2"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".intro-example"
+   },
+   "sync": "position/size/colors"
+  },
+  "reviewIntro:got-it": {
+   "slide": "LAYOUT-REVIEW-INTRO",
+   "baseline": {
+    "x": 32.0,
+    "y": 340.5,
+    "w": 326.0,
+    "h": 52.0,
+    "text": "Got it!",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-primary.btn-big"
+   },
+   "sync": "size/colors"
+  },
+  "reviewDone:card": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 14.0,
+    "y": 160.0,
+    "w": 362.0,
+    "h": 330.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".summary-card"
+   },
+   "sync": "position/size/colors"
+  },
+  "reviewDone:emoji": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 14.0,
+    "y": 182.0,
+    "w": 362.0,
+    "h": 52.0,
+    "text": "🎉"
+   },
+   "binds": {
+    "file": "js/ui/screens/review.js",
+    "slot": "summary emoji"
+   },
+   "sync": "text"
+  },
+  "reviewDone:title": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 14.0,
+    "y": 238.0,
+    "w": 362.0,
+    "h": 30.0,
+    "text": "Today's study is done!"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "review.doneTitle"
+   },
+   "sync": "text/font"
+  },
+  "reviewDone:stat-xp": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 30.0,
+    "y": 282.0,
+    "w": 161.0,
+    "h": 54.0,
+    "text": "+120\nXP",
+    "fill": "F6F9F2"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".summary-item"
+   },
+   "sync": "size/colors"
+  },
+  "reviewDone:stat-coins": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 199.0,
+    "y": 282.0,
+    "w": 161.0,
+    "h": 54.0,
+    "text": "+12\nCoins",
+    "fill": "F6F9F2"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".summary-item"
+   },
+   "sync": "size/colors"
+  },
+  "reviewDone:stat-streak": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 30.0,
+    "y": 344.0,
+    "w": 161.0,
+    "h": 54.0,
+    "text": "6 days\nStreak",
+    "fill": "F6F9F2"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".summary-item"
+   },
+   "sync": "size/colors"
+  },
+  "reviewDone:sub": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 24.0,
+    "y": 406.0,
+    "w": 342.0,
+    "h": 20.0,
+    "text": "9/12 correct on the first try · Mochi is happy!"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".summary-sub"
+   },
+   "sync": "font"
+  },
+  "reviewDone:home-btn": {
+   "slide": "LAYOUT-REVIEW-SUMMARY",
+   "baseline": {
+    "x": 96.0,
+    "y": 432.0,
+    "w": 198.0,
+    "h": 46.0,
+    "text": "Home",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-primary.btn-big"
+   },
+   "sync": "size/colors"
+  },
+  "collection:title": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 12.0,
+    "w": 260.0,
+    "h": 29.0,
+    "text": "👒 Collection"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "collection.title"
+   },
+   "sync": "text/font"
+  },
+  "collection:pet-preview": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 53.0,
+    "w": 362.0,
+    "h": 261.3
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".pet-preview-wrap"
+   },
+   "sync": "position/size"
+  },
+  "collection:milestone-card": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 326.3,
+    "w": 362.0,
+    "h": 287.4,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".collection-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "collection:milestone-title": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 342.3,
+    "w": 330.0,
+    "h": 44.0,
+    "text": "🏅 Milestone rewards\ntap an unlocked item to wear it"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "collection.milestones"
+   },
+   "sync": "text/font"
+  },
+  "collection:item-nametag": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 392.3,
+    "w": 76.5,
+    "h": 92.8,
+    "text": "🏷️\nName Tag",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "nametag",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-scarf": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 114.5,
+    "y": 392.3,
+    "w": 76.5,
+    "h": 92.8,
+    "text": "🧣\nScarf",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "scarf",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-hat": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 199.0,
+    "y": 392.3,
+    "w": 76.5,
+    "h": 92.8,
+    "text": "🧢\nCap",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "hat",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-glasses": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 283.5,
+    "y": 392.3,
+    "w": 76.5,
+    "h": 92.8,
+    "text": "👓\nGlasses",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "glasses",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-crown": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 493.1,
+    "w": 76.5,
+    "h": 104.6,
+    "text": "👑\nCrown",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "crown",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-backpack": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 114.5,
+    "y": 493.1,
+    "w": 76.5,
+    "h": 104.6,
+    "text": "🎒\nBackpack",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "backpack",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-goldmedal": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 199.0,
+    "y": 493.1,
+    "w": 76.5,
+    "h": 104.6,
+    "text": "🥇\nMedal",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "goldmedal",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:item-pencil": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 283.5,
+    "y": 493.1,
+    "w": 76.5,
+    "h": 104.6,
+    "text": "✏️\nPencil",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "pencil",
+    "css": ".item-cell"
+   },
+   "sync": "cell size/colors apply to all cells; emoji → ITEM_EMOJI"
+  },
+  "collection:gacha-card": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 625.7,
+    "w": 362.0,
+    "h": 264.8,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".collection-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "collection:gacha-title": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 641.7,
+    "w": 330.0,
+    "h": 44.0,
+    "text": "🎰 Capsule items\nfrom the gacha — mystery until owned"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "collection.gachaItems"
+   },
+   "sync": "text/font"
+  },
+  "collection:item-ribbon": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 691.7,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🎀\nRibbon\ncommon",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "ribbon",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-bowtie": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 114.5,
+    "y": 691.7,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🎀\nBow Tie\ncommon",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "bowtie",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-flower": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 199.0,
+    "y": 691.7,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🌸\nFlower\ncommon",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "flower",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-clover": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 283.5,
+    "y": 691.7,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🍀\nClover\ncommon",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "clover",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-strawhat": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 792.5,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "👒\nStraw Hat\nrare",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "strawhat",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-sunglasses": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 114.5,
+    "y": 792.5,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🕶️\nSunglasses\nrare",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "sunglasses",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-balloon": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 199.0,
+    "y": 792.5,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🎈\nBalloon\nrare",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "balloon",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:item-cape": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 283.5,
+    "y": 792.5,
+    "w": 76.5,
+    "h": 93.9,
+    "text": "🦸\nCape\nepic",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "cape",
+    "css": ".item-cell"
+   },
+   "sync": "rarity border via rarity-* CSS; emoji → ITEM_EMOJI"
+  },
+  "collection:bg-card": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 14.0,
+    "y": 902.4,
+    "w": 362.0,
+    "h": 188.9,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".collection-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "collection:bg-title": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 918.4,
+    "w": 330.0,
+    "h": 44.0,
+    "text": "🖼️ Backgrounds\nscene themes for the home stage"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "collection.backgrounds"
+   },
+   "sync": "text/font"
+  },
+  "collection:bg-default": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 30.0,
+    "y": 968.4,
+    "w": 76.5,
+    "h": 106.9,
+    "text": "🌿\nMeadow\ndefault",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "default",
+    "css": ".item-cell"
+   },
+   "sync": "cell styling; scene art on its LIB-SCENE slide"
+  },
+  "collection:bg-bg-beach": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 114.5,
+    "y": 968.4,
+    "w": 76.5,
+    "h": 106.9,
+    "text": "🏖️\nBeach\nrare",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "bg-beach",
+    "css": ".item-cell"
+   },
+   "sync": "cell styling; scene art on its LIB-SCENE slide"
+  },
+  "collection:bg-bg-sakura": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 199.0,
+    "y": 968.4,
+    "w": 76.5,
+    "h": 106.9,
+    "text": "🌸\nSakura\nepic",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "bg-sakura",
+    "css": ".item-cell"
+   },
+   "sync": "cell styling; scene art on its LIB-SCENE slide"
+  },
+  "collection:bg-bg-space": {
+   "slide": "LAYOUT-COLLECTION",
+   "baseline": {
+    "x": 283.5,
+    "y": 968.4,
+    "w": 76.5,
+    "h": 106.9,
+    "text": "🌌\nSpace\nepic",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "js/ui/screens/collection.js",
+    "item": "bg-space",
+    "css": ".item-cell"
+   },
+   "sync": "cell styling; scene art on its LIB-SCENE slide"
+  },
+  "gacha:title": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 14.0,
+    "y": 13.0,
+    "w": 240.0,
+    "h": 29.0,
+    "text": "🎰 Capsule Gacha"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "gacha.title"
+   },
+   "sync": "text/font"
+  },
+  "gacha:coin-chip": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 318.4,
+    "y": 12.0,
+    "w": 57.6,
+    "h": 31.0,
+    "text": "🪙 87",
+    "fill": "FDF6DC"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".coin-chip"
+   },
+   "sync": "position/size/colors"
+  },
+  "gacha:machine-card": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 14.0,
+    "y": 55.0,
+    "w": 362.0,
+    "h": 190.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".gacha-machine"
+   },
+   "sync": "position/size/colors"
+  },
+  "gacha:machine-dome": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 120.0,
+    "y": 75.0,
+    "w": 150.0,
+    "h": 84.0,
+    "text": "🔴 🟡 🔵 🟢 🟣",
+    "fill": "DEEFF8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".machine-dome"
+   },
+   "sync": "size/colors; capsules are text"
+  },
+  "gacha:machine-body": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 110.0,
+    "y": 159.0,
+    "w": 170.0,
+    "h": 66.0,
+    "fill": "F2777A"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".machine-body"
+   },
+   "sync": "size/colors"
+  },
+  "gacha:machine-slot": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 173.0,
+    "y": 177.0,
+    "w": 44.0,
+    "h": 30.0,
+    "fill": "7C3A3C"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".machine-slot"
+   },
+   "sync": "size/colors"
+  },
+  "gacha:roll-btn": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 14.0,
+    "y": 257.0,
+    "w": 362.0,
+    "h": 59.0,
+    "text": "Open a capsule (10 🪙)",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-primary.btn-big",
+    "i18n": "gacha.roll"
+   },
+   "sync": "size/colors/text"
+  },
+  "gacha:note": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 20.0,
+    "y": 330.0,
+    "w": 350.0,
+    "h": 40.0,
+    "text": "Cosmetic items only — your pet grows by studying, never by luck."
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "gacha.note"
+   },
+   "sync": "text/font"
+  },
+  "gacha:odds-card": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 14.0,
+    "y": 380.0,
+    "w": 362.0,
+    "h": 373.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".odds-card"
+   },
+   "sync": "position/size/colors"
+  },
+  "gacha:odds-title": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 30.0,
+    "y": 396.0,
+    "w": 330.0,
+    "h": 20.0,
+    "text": "📋 Odds & items (all public!)"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "gacha.oddsTitle"
+   },
+   "sync": "text/font"
+  },
+  "gacha:odds-common": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 30.0,
+    "y": 431.0,
+    "w": 330.0,
+    "h": 94.0,
+    "text": "Common   60%\n🎀 Ribbon · 🎀 Bow Tie · 🌸 Flower · 🍀 Clover"
+   },
+   "binds": {
+    "file": "js/game/items.js",
+    "pool": "common",
+    "odds": "GACHA_ODDS"
+   },
+   "sync": "display only — odds/pool change via chat"
+  },
+  "gacha:odds-rare": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 30.0,
+    "y": 525.0,
+    "w": 330.0,
+    "h": 95.0,
+    "text": "Rare   30%\n👒 Straw Hat · 🕶️ Sunglasses · 🎈 Balloon · 🏖️ Beach"
+   },
+   "binds": {
+    "file": "js/game/items.js",
+    "pool": "rare",
+    "odds": "GACHA_ODDS"
+   },
+   "sync": "display only — odds/pool change via chat"
+  },
+  "gacha:odds-epic": {
+   "slide": "LAYOUT-GACHA",
+   "baseline": {
+    "x": 30.0,
+    "y": 620.0,
+    "w": 330.0,
+    "h": 95.0,
+    "text": "Epic   10%\n🦸 Cape · 🌸 Sakura · 🌌 Space"
+   },
+   "binds": {
+    "file": "js/game/items.js",
+    "pool": "epic",
+    "odds": "GACHA_ODDS"
+   },
+   "sync": "display only — odds/pool change via chat"
+  },
+  "settings:title": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 12.0,
+    "w": 240.0,
+    "h": 29.0,
+    "text": "⚙️ Settings"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.title"
+   },
+   "sync": "text/font"
+  },
+  "settings:card-name": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 53.0,
+    "w": 362.0,
+    "h": 110.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".settings-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "settings:title-name": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 69.0,
+    "w": 330.0,
+    "h": 27.0,
+    "text": "Pet name"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.name"
+   },
+   "sync": "text/font"
+  },
+  "settings:card-language": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 175.0,
+    "w": 362.0,
+    "h": 116.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".settings-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "settings:title-language": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 191.0,
+    "w": 330.0,
+    "h": 27.0,
+    "text": "Language"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.language"
+   },
+   "sync": "text/font"
+  },
+  "settings:card-sound": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 303.0,
+    "w": 362.0,
+    "h": 116.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".settings-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "settings:title-sound": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 319.0,
+    "w": 330.0,
+    "h": 27.0,
+    "text": "Sound"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.sound"
+   },
+   "sync": "text/font"
+  },
+  "settings:card-data": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 431.0,
+    "w": 362.0,
+    "h": 249.8,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".settings-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "settings:title-data": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 447.0,
+    "w": 330.0,
+    "h": 27.0,
+    "text": "Save data"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.data"
+   },
+   "sync": "text/font"
+  },
+  "settings:card-reset": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 14.0,
+    "y": 692.8,
+    "w": 362.0,
+    "h": 138.8,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".settings-screen .card"
+   },
+   "sync": "position/size/colors"
+  },
+  "settings:title-reset": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 708.8,
+    "w": 330.0,
+    "h": 27.0,
+    "text": "Reset"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.reset"
+   },
+   "sync": "text/font"
+  },
+  "settings:name-input": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 105.0,
+    "w": 254.7,
+    "h": 41.0,
+    "text": "Mochi",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": "input[type=text]"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:name-save": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 292.7,
+    "y": 104.0,
+    "w": 67.3,
+    "h": 43.0,
+    "text": "Save",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-secondary"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:lang-ko": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 226.0,
+    "w": 161.0,
+    "h": 49.0,
+    "text": "🇰🇷 한국어",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".lang-btn"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:lang-en": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 199.0,
+    "y": 226.0,
+    "w": 161.0,
+    "h": 49.0,
+    "text": "🇬🇧 English",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".lang-btn.lang-active"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:sound-toggle": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 111.6,
+    "y": 354.0,
+    "w": 78.0,
+    "h": 49.0,
+    "text": "Sound: ON",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-secondary"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:export-btn": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 510.8,
+    "w": 330.0,
+    "h": 43.0,
+    "text": "Copy save code",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-secondary"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:import-box": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 561.8,
+    "w": 330.0,
+    "h": 52.0,
+    "text": "paste a save code here…",
+    "fill": "FBFAF5"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": "textarea"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:import-btn": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 621.8,
+    "w": 330.0,
+    "h": 43.0,
+    "text": "Load save code",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-secondary"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:reset-btn": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 30.0,
+    "y": 772.5,
+    "w": 148.8,
+    "h": 43.0,
+    "text": "Start over",
+    "fill": "FFD9D9"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-danger"
+   },
+   "sync": "size/colors/text"
+  },
+  "settings:about": {
+   "slide": "LAYOUT-SETTINGS",
+   "baseline": {
+    "x": 20.0,
+    "y": 847.5,
+    "w": 350.0,
+    "h": 40.8,
+    "text": "WordPet · made for our class · no ads, no purchases"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "settings.about"
+   },
+   "sync": "text/font"
+  },
+  "fx:toast": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 60.0,
+    "y": 24.0,
+    "w": 270.0,
+    "h": 36.0,
+    "text": "🌱 Welcome back! +6 coins",
+    "fill": "3B3648"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".toast"
+   },
+   "sync": "colors/size"
+  },
+  "fx:modal-card": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 25.0,
+    "y": 96.0,
+    "w": 340.0,
+    "h": 150.0,
+    "fill": "FFFFFF"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".modal"
+   },
+   "sync": "size/colors"
+  },
+  "fx:modal-text": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 40.0,
+    "y": 116.0,
+    "w": 310.0,
+    "h": 44.0,
+    "text": "Stop studying?\nProgress this session is kept."
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "review.quitTitle"
+   },
+   "sync": "text/font"
+  },
+  "fx:modal-stay": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 60.0,
+    "y": 176.0,
+    "w": 128.0,
+    "h": 44.0,
+    "text": "Keep going",
+    "fill": "FDF3D7"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-secondary"
+   },
+   "sync": "size/colors"
+  },
+  "fx:modal-quit": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 202.0,
+    "y": 176.0,
+    "w": 128.0,
+    "h": 44.0,
+    "text": "Quit",
+    "fill": "FFD9D9"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-danger"
+   },
+   "sync": "size/colors"
+  },
+  "fx:unlock-banner": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 55.0,
+    "y": 292.0,
+    "w": 280.0,
+    "h": 96.0,
+    "text": "NEW ITEM!\nStraw Hat\nequip it in Collection",
+    "fill": "FFFBE8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".unlock-card"
+   },
+   "sync": "size/colors"
+  },
+  "fx:evolve-card": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 45.0,
+    "y": 436.0,
+    "w": 300.0,
+    "h": 320.0,
+    "fill": "FFFDF4"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".evolve-inner"
+   },
+   "sync": "size/colors"
+  },
+  "fx:evolve-title": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 45.0,
+    "y": 458.0,
+    "w": 300.0,
+    "h": 30.0,
+    "text": "Evolved!"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "fx.evolved"
+   },
+   "sync": "text/font"
+  },
+  "fx:evolve-stage": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 45.0,
+    "y": 626.0,
+    "w": 300.0,
+    "h": 20.2,
+    "text": "Now an Adult!"
+   },
+   "binds": {
+    "file": "js/core/i18n.js",
+    "key": "fx.stageOf"
+   },
+   "sync": "text/font"
+  },
+  "fx:evolve-btn": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 120.0,
+    "y": 664.0,
+    "w": 150.0,
+    "h": 44.0,
+    "text": "Nice!",
+    "fill": "8FD9A8"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".btn-primary"
+   },
+   "sync": "size/colors"
+  },
+  "fx:float-text": {
+   "slide": "LAYOUT-OVERLAYS",
+   "baseline": {
+    "x": 20.0,
+    "y": 770.0,
+    "w": 350.0,
+    "h": 40.0,
+    "text": "float text  +10 XP"
+   },
+   "binds": {
+    "file": "styles.css",
+    "selector": ".float-text"
+   },
+   "sync": "font/colors"
+  },
+  "pet:egg": {
+   "slide": "LIB-PETS",
+   "baseline": {
+    "x": 81.4,
+    "y": 336.4,
+    "w": 131.2,
+    "h": 170.6,
+    "imageCrc": 3254816988
+   },
+   "binds": {
+    "file": "design/tools/gen_pet_sprites.py",
+    "map": "STAGES.egg"
+   },
+   "sync": "picture → blob geometry in gen_pet_sprites.py, then sync_sprites.py (maps are generated; never hand-edit sprites.js)",
+   "bounds": {
+    "w": 146.2,
+    "h": 170.6,
+    "note": "LIB-PETS cell at 2x; sprite must fit inside"
+   }
+  },
+  "pet:baby": {
+   "slide": "LIB-PETS",
+   "baseline": {
+    "x": 254.2,
+    "y": 318.0,
+    "w": 158.5,
+    "h": 189.0,
+    "imageCrc": 2766419243
+   },
+   "binds": {
+    "file": "design/tools/gen_pet_sprites.py",
+    "map": "STAGES.baby"
+   },
+   "sync": "picture → blob geometry in gen_pet_sprites.py, then sync_sprites.py (maps are generated; never hand-edit sprites.js)",
+   "bounds": {
+    "w": 170.6,
+    "h": 189.0,
+    "note": "LIB-PETS cell at 2x; sprite must fit inside"
+   }
+  },
+  "pet:teen": {
+   "slide": "LIB-PETS",
+   "baseline": {
+    "x": 465.3,
+    "y": 251.0,
+    "w": 158.5,
+    "h": 256.0,
+    "imageCrc": 1569422892
+   },
+   "binds": {
+    "file": "design/tools/gen_pet_sprites.py",
+    "map": "STAGES.teen"
+   },
+   "sync": "picture → blob geometry in gen_pet_sprites.py, then sync_sprites.py (maps are generated; never hand-edit sprites.js)",
+   "bounds": {
+    "w": 195.0,
+    "h": 256.0,
+    "note": "LIB-PETS cell at 2x; sprite must fit inside"
+   }
+  },
+  "pet:adult": {
+   "slide": "LIB-PETS",
+   "baseline": {
+    "x": 685.0,
+    "y": 196.2,
+    "w": 188.9,
+    "h": 310.8,
+    "imageCrc": 3885559603
+   },
+   "binds": {
+    "file": "design/tools/gen_pet_sprites.py",
+    "map": "STAGES.adult"
+   },
+   "sync": "picture → blob geometry in gen_pet_sprites.py, then sync_sprites.py (maps are generated; never hand-edit sprites.js)",
+   "bounds": {
+    "w": 219.4,
+    "h": 310.8,
+    "note": "LIB-PETS cell at 2x; sprite must fit inside"
+   }
+  },
+  "scene:bg-meadow.sky": {
+   "slide": "LIB-SCENE-MEADOW",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-meadow",
+    "painters": [
+     "drawBackdrop"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the static backdrop to match",
+   "baseline": {
+    "x": 200.0,
+    "y": 20.0,
+    "w": 390.0,
+    "h": 356.0,
+    "imageCrc": 8598229
+   }
+  },
+  "scene:bg-meadow.belt": {
+   "slide": "LIB-SCENE-MEADOW",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-meadow",
+    "painters": [
+     "drawFloor",
+     "FLOOR",
+     "PROPS",
+     "drawProp"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the floor and baked-in props to match; the pet is runtime-drawn, never part of this image",
+   "baseline": {
+    "x": 200.0,
+    "y": 392.0,
+    "w": 390.0,
+    "h": 488.0,
+    "imageCrc": 531273614
+   }
+  },
+  "scene:bg-beach.sky": {
+   "slide": "LIB-SCENE-BEACH",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-beach",
+    "painters": [
+     "drawBackdrop"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the static backdrop to match",
+   "baseline": {
+    "x": 200.0,
+    "y": 20.0,
+    "w": 390.0,
+    "h": 356.0,
+    "imageCrc": 1306064322
+   }
+  },
+  "scene:bg-beach.belt": {
+   "slide": "LIB-SCENE-BEACH",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-beach",
+    "painters": [
+     "drawFloor",
+     "FLOOR",
+     "PROPS",
+     "drawProp"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the floor and baked-in props to match; the pet is runtime-drawn, never part of this image",
+   "baseline": {
+    "x": 200.0,
+    "y": 392.0,
+    "w": 390.0,
+    "h": 488.0,
+    "imageCrc": 1260676774
+   }
+  },
+  "scene:bg-sakura.sky": {
+   "slide": "LIB-SCENE-SAKURA",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-sakura",
+    "painters": [
+     "drawBackdrop"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the static backdrop to match",
+   "baseline": {
+    "x": 200.0,
+    "y": 20.0,
+    "w": 390.0,
+    "h": 356.0,
+    "imageCrc": 1262710676
+   }
+  },
+  "scene:bg-sakura.belt": {
+   "slide": "LIB-SCENE-SAKURA",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-sakura",
+    "painters": [
+     "drawFloor",
+     "FLOOR",
+     "PROPS",
+     "drawProp"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the floor and baked-in props to match; the pet is runtime-drawn, never part of this image",
+   "baseline": {
+    "x": 200.0,
+    "y": 392.0,
+    "w": 390.0,
+    "h": 488.0,
+    "imageCrc": 1364371783
+   }
+  },
+  "scene:bg-space.sky": {
+   "slide": "LIB-SCENE-SPACE",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-space",
+    "painters": [
+     "drawBackdrop"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the static backdrop to match",
+   "baseline": {
+    "x": 200.0,
+    "y": 20.0,
+    "w": 390.0,
+    "h": 356.0,
+    "imageCrc": 200764728
+   }
+  },
+  "scene:bg-space.belt": {
+   "slide": "LIB-SCENE-SPACE",
+   "binds": {
+    "file": "js/ui/petview.js",
+    "theme": "bg-space",
+    "painters": [
+     "drawFloor",
+     "FLOOR",
+     "PROPS",
+     "drawProp"
+    ]
+   },
+   "sync": "replace/annotate picture → Claude repaints the floor and baked-in props to match; the pet is runtime-drawn, never part of this image",
+   "baseline": {
+    "x": 200.0,
+    "y": 392.0,
+    "w": 390.0,
+    "h": 488.0,
+    "imageCrc": 468646267
+   }
+  }
+ },
+ "stage": {
+  "origin": [
+   605,
+   28
+  ],
+  "size": [
+   390,
+   844
+  ],
+  "slidePrefix": "LAYOUT-"
+ }
+}

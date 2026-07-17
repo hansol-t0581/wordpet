@@ -4,8 +4,20 @@
     {
       "name": "wordpet",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["/Users/hans/Desktop/VirtualPetApp/scripts/serve.py", "5180"],
+      "runtimeArgs": [
+        "/Users/hans/Projects/VirtualPetApp/scripts/serve.py",
+        "5180"
+      ],
       "port": 5180
+    },
+    {
+      "name": "uploader",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/Users/hans/Projects/VirtualPetApp/design/tools/upload_server.py",
+        "5187"
+      ],
+      "port": 5187
     }
   ]
 }
